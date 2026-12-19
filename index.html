@@ -15,9 +15,174 @@ body{--bg:#f6f7fc;--ink:#202641;--line:#e1e5f1}header{padding:14px max(4%,calc((
 @media(max-width:930px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.overview{grid-template-columns:1.7fr 1fr;gap:13px}.stats{padding:18px}.statrow{gap:12px}.start{padding:22px}}
 @media(max-width:710px){.layout{padding:15px}.overview{display:block}.start{min-height:198px}.stats{margin-top:12px;flex-direction:row;align-items:center;padding:12px;gap:5px}.stats h3{display:none}.stats button{width:auto;padding:8px 10px;font-size:12px}.stats button svg{display:none}.statrow{margin:0;gap:8px}.ring{width:54px;height:54px}.ring b{width:44px;height:44px;font-size:13px}.statrow strong,.statrow strong small{font-size:14px}.statrow div>small{font-size:11px}.sectiontitle{margin:14px 0 8px}.sectiontitle h2{font-size:18px}.sectiontitle .back{font-size:12px}.filters{gap:6px;margin-bottom:12px}.filters button{font-size:12px;padding:6px 10px}.tiles{gap:10px}.tile{display:block;position:relative;padding:14px;font-size:14px}.tile .symbol{width:39px;height:39px;margin-bottom:9px;border-radius:12px}.chev{position:absolute;right:14px;top:13px}.card{padding:16px}.examline{padding:12px}.examline .symbol{display:none}.start p{font-size:13px;margin-bottom:13px}.start h1{font-size:24px}.start>div{width:65%}.art{right:0;width:37%}.start{padding:19px}.start small{font-size:10px}.start button{font-size:14px}.examline button{font-size:12px}}
 @media(max-width:380px){.sectiontitle .back svg,.ring,.chev{display:none}.tile{padding:10px}.layout{padding:10px}.start h1{font-size:21px}.start>div{width:68%}.art{width:33%}}
+/* Çalışma kâğıdı hazırlama ekranı */
+#printStudio,#paperPreview{max-width:1100px;margin:0 auto;padding:25px 20px 45px}
+body.print-open>.layout{display:none}body.print-open header .ps-launch{display:none}
+#printStudio[hidden],#paperPreview[hidden]{display:none!important}#printSheet{display:none}
+.ps-launch{display:inline-flex;gap:8px;align-items:center;color:var(--blue);background:var(--tint);border:0;white-space:nowrap}
+.ps-top,.ps-title,.paper-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ps-title{margin:12px 0 20px}.ps-title h1{font-size:29px;letter-spacing:-.8px;margin:0 0 5px}.ps-title p{margin:0}
+.ps-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start}
+.ps-layout>.card{margin:0;padding:21px;min-width:0}.ps-layout h3{margin:0;font-size:15px}.ps-layout .between{gap:8px}.ps-layout .back{font-size:12px}
+.ps-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0 12px}
+.ps-filters label,.ps-label{display:block;font-size:12px;color:var(--mut);font-weight:700;min-width:0}
+.ps-filters select,.ps-label input{display:block;width:100%;margin-top:5px;padding:9px;font-size:14px;font-weight:500;min-width:0}
+.ps-batch{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:var(--bg);padding:12px;margin:14px 0 8px;border-radius:12px}
+.ps-batch label{font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px}.ps-batch input{width:77px;padding:8px;font-weight:600}.ps-batch button{font-size:13px;padding:8px 10px}
+.ps-question,.ps-picked{border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:10px;background:var(--card)}
+.ps-question p,.ps-picked p{margin:8px 0;overflow-wrap:anywhere}.ps-question button,.ps-picked button{font-size:12px;padding:7px 10px;min-height:35px}
+.ps-tag{font-size:11px;letter-spacing:.15px;color:var(--green);font-weight:700}.ps-count{display:inline-block;margin-left:4px;background:var(--tint);color:var(--blue);font-size:13px;padding:3px 9px;border-radius:16px}
+.ps-question details,.ps-picked details{padding:7px 10px;margin-top:8px;background:var(--bg)}.ps-question summary,.ps-picked summary{font-size:12px;color:var(--mut)}
+.ps-mini{margin-top:10px;font-size:13px;overflow-wrap:anywhere}.ps-mini .p-clock svg{width:112px!important}.ps-mini .p-options{font-size:13px}
+.ps-empty{padding:22px 15px;text-align:center;border:1px dashed var(--line);border-radius:14px;margin:12px 0;color:var(--mut);background:var(--bg)}.ps-empty p{margin:6px 0}
+.ps-summary{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0;background:var(--bg);border-radius:12px;padding:10px}
+.ps-summary span{font-size:12px;white-space:normal;background:var(--card);border:1px solid var(--line);padding:5px 9px;border-radius:8px}.ps-summary b{color:var(--blue)}
+.ps-selected-list{max-height:720px;overflow-y:auto;padding-right:5px;scrollbar-width:thin}.ps-picked .actions{margin-top:8px}.ps-picked .ps-remove{color:var(--red)}.ps-picked .ps-arrow{padding:5px 10px}
+.ps-active{border-color:var(--blue);outline:1px solid var(--blue)}.ps-replace{background:var(--tint);border:1px solid var(--blue);padding:12px;border-radius:12px;margin-top:12px}.ps-replace p{margin:5px 0}
+.ps-settings{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}.ps-settings h3{margin-bottom:10px}.ps-settings .minor{font-size:12px;margin-top:8px}
+.ps-check{display:flex;align-items:center;gap:8px;font-size:13px;margin:12px 0;cursor:pointer}.ps-check input{margin:0;accent-color:#5144d9;min-width:16px;height:16px}
+.paper-tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin-bottom:15px}.p-document{box-sizing:border-box;color:#171717;background:#fff;--bg:#fff;--line:#555;--blue:#222;--green:#333;max-width:794px;margin:0 auto;padding:35px 40px;font:14px/1.5 Arial,sans-serif;border:1px solid #ddd;box-shadow:0 6px 22px #14141410;overflow-wrap:break-word}
+.p-document h1{font-size:24px;margin:0 0 4px;letter-spacing:0}.p-document h2{font-size:20px;margin:0 0 8px}.p-meta{font-size:12px;margin-bottom:14px;color:#444}.p-name{border-bottom:1px solid #999;padding-bottom:12px;margin-bottom:16px;font-size:13px}.p-note{font-size:12px;margin:8px 0}
+.p-question{padding:10px 0 12px;border-bottom:1px solid #d9d9d9;margin-bottom:5px;break-inside:avoid;page-break-inside:avoid;overflow-wrap:anywhere}.p-qhead{font-size:12px;color:#333;margin-bottom:5px}.p-qhead b{font-size:15px;color:#111;margin-right:5px}.p-passage{font-size:13px;padding:8px 10px;border-left:3px solid #777;margin:5px 0 9px}.p-options{display:flex;gap:5px 18px;flex-wrap:wrap;margin:7px 0}.p-options span{min-width:105px}.p-words{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.p-words span{border:1px solid #bbb;border-radius:3px;padding:3px 7px}.p-lines>div{height:25px;border-bottom:1px solid #aaa}.p-pair{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.p-pair div{padding:4px;border-bottom:1px solid #ddd}.p-stack{margin:8px 0}.p-stack div{padding:3px 0}.p-clock svg{width:136px!important;height:auto}.p-city{display:grid;grid-template-columns:repeat(3,1fr);max-width:360px;margin:9px 0;border-left:1px solid #777;border-top:1px solid #777}.p-city span{text-align:center;border-right:1px solid #777;border-bottom:1px solid #777;padding:7px 3px}.p-prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:8px 0}.p-prices span{padding:4px;border:1px solid #aaa}.p-key{border-top:2px solid #333;margin-top:25px;padding-top:18px}.p-keyrow{font-size:12px;margin-bottom:9px;break-inside:avoid;page-break-inside:avoid}.p-explain{font-size:11px;color:#444;padding-left:16px;margin-top:3px}.p-reader{display:block;margin-top:8px}
+@media(max-width:850px){.ps-layout{grid-template-columns:1fr}.ps-selected-list{max-height:600px}.ps-title h1{font-size:23px}.ps-title button{flex:1 0 100%}#printStudio,#paperPreview{padding:16px 12px 30px}.ps-layout>.card{padding:16px}.ps-filters{grid-template-columns:1fr 1fr}.p-document{padding:20px 17px}.p-prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ps-filters{grid-template-columns:1fr}.ps-launch{padding:8px;font-size:12px}.ps-launch svg{width:17px}.ps-batch label{flex:1}.ps-options{gap:4px}.ps-title{margin-top:8px}.p-document{font-size:13px;padding:17px 12px}}
+/* Kompakt çalışma kâğıdı — yazdırma ve belge önizlemesi. */
+.p-document{max-width:210mm;padding:9mm 10mm;font:9.5pt/1.32 Arial,sans-serif;--line:#666;--blue:#222;--green:#333}
+.p-document h1{font-size:14pt;line-height:1.2;margin:0 0 1.5mm}
+.p-document .p-meta{font-size:8.5pt;margin:0 0 2mm}
+.p-document .p-name{font-size:9pt;padding:0 0 2mm;margin:0 0 2mm}
+.p-document .p-note{font-size:8pt;line-height:1.3;margin:1.5mm 0 2mm}
+.p-document .p-reading{font-size:8.8pt;line-height:1.3;margin:0 0 2mm;padding:1.6mm 2mm;border:0.5pt solid #aaa;break-inside:avoid}
+.p-document .p-reading b{display:block;font-size:8pt;margin:0 0 .5mm}
+.p-document .p-columns{column-count:2;column-gap:6mm;column-fill:balance;column-rule:.4pt solid #ddd}
+.p-document.single-column .p-columns{column-count:1;column-rule:0}
+.p-document .p-question{box-sizing:border-box;display:inline-block;position:relative;width:100%;vertical-align:top;padding:1.6mm 0 1.8mm 6.5mm;margin:0;border:0;border-bottom:.4pt solid #ddd;break-inside:avoid;page-break-inside:avoid;overflow-wrap:break-word;line-height:1.32}
+.p-document .p-number{position:absolute;left:0;top:1.6mm;min-width:5mm;font-size:8.8pt;font-weight:700}
+.p-document .p-qhead{font-size:7.8pt;color:#444;margin:0 0 .7mm;line-height:1.18;font-weight:600}
+.p-document .p-passage{font-size:8.5pt;line-height:1.3;border-left:1pt solid #888;margin:0 0 1.6mm;padding:1mm 1.5mm}
+.p-document .p-options{display:flex;gap:.6mm 2.5mm;flex-wrap:wrap;margin:1mm 0 .2mm}
+.p-document .p-options span{min-width:0;max-width:100%;font-size:9pt}
+.p-document .p-words{gap:1mm;margin:1mm 0}
+.p-document .p-words span{border:.45pt solid #aaa;border-radius:1mm;padding:.35mm .9mm;font-size:8.8pt}
+.p-document .p-lines>div{height:5.1mm;border-bottom:.5pt solid #aaa}
+.p-document .p-stack{margin:1mm 0}
+.p-document .p-stack div{padding:.4mm 0}
+.p-document .p-pair{gap:0 1.5mm;margin:1mm 0 0;grid-template-columns:1fr 1fr}
+.p-document .p-pair div{font-size:8.4pt;line-height:1.25;padding:.7mm .2mm;border-bottom:.4pt solid #ccc}
+.p-document .p-clock svg{width:26mm!important;height:auto!important}
+.p-document .p-city{max-width:62mm;margin:1.5mm 0;border-width:.5pt}
+.p-document .p-city span{padding:1.3mm .6mm;font-size:8.5pt;border-width:.5pt}
+.p-document .p-prices{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6mm;margin:1mm 0 1.2mm}
+.p-document .p-prices span{padding:.5mm .7mm;font-size:8.4pt;border:.45pt solid #aaa}
+.ps-layout-setting{margin:10px 0}
+.ps-layout-setting select{width:100%;margin-top:5px}
+@media screen and (max-width:600px){.p-document{padding:4mm}.p-document .p-columns{column-count:1;column-rule:0}}
+@page{size:A4 portrait;margin:8mm 9mm}
+@media print{
+ body{background:#fff!important;color:#111!important}
+ body.print-open>*:not(#printSheet){display:none!important}
+ body.print-open #printSheet{display:block!important}
+ #printSheet .p-document{width:auto;max-width:none;margin:0;padding:0;border:0;box-shadow:none;font-size:9.5pt;line-height:1.32}
+ #printSheet .p-document h1{font-size:14pt}
+ #printSheet .p-document .p-columns{column-count:2;column-fill:balance;column-gap:6mm}
+ #printSheet .p-document.single-column .p-columns{column-count:1}
+ #printSheet .p-question{break-inside:avoid;page-break-inside:avoid}
+ #printSheet .p-clock svg{width:26mm!important}
+}
+/* Haritada başlangıç konumu ve yönü */
+.route-legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin:12px 0;padding:10px 13px;background:var(--bg);border-radius:12px;border:1px solid var(--line)}
+.route-legend .route-north{display:inline-flex;align-items:center;gap:7px;color:var(--mut);border-right:1px solid var(--line);padding-right:14px;font-size:12px}
+.route-north b{font-size:24px;color:var(--ink)}.route-legend strong{font-size:14px}.route-legend small{display:block;color:var(--mut);font-size:12px}
+.city.route-city{gap:8px;max-width:520px;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px auto;padding:8px;background:var(--bg)}
+.city.route-city .route-cell{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;padding:8px 3px;min-height:79px;border-radius:12px;overflow-wrap:anywhere}
+.city.route-city .route-origin{border:2px solid var(--green);background:var(--tint)}
+.route-marker{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px;line-height:1.15}
+.city.route-city .route-marker{flex-direction:column}.route-marker small{font-weight:700;color:var(--green);font-size:10px}.route-arrow{font-size:27px;color:var(--green);line-height:1;font-family:Arial,sans-serif}
+.route-place{font-weight:650;display:block}
+.p-document .route-print-legend,.ps-mini .route-print-legend{font-size:8.2pt;line-height:1.26;margin:1mm 0 .8mm;color:#333}
+.p-document .p-city.route-city,.ps-mini .p-city.route-city{max-width:none;gap:0;grid-template-columns:repeat(3,minmax(0,1fr));margin:1mm 0}
+.p-document .p-city.route-city .route-cell,.ps-mini .p-city.route-city .route-cell{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5mm;padding:1mm .2mm;min-height:10mm;font-size:8.5pt;line-height:1.1}
+.p-document .p-city.route-city .route-marker,.ps-mini .p-city.route-city .route-marker{display:flex;align-items:center;padding:0;border:0;gap:.7mm}
+.p-document .p-city.route-city .route-arrow,.ps-mini .p-city.route-city .route-arrow{font-size:13pt;color:#111}
+.p-document .p-city.route-city .route-marker small,.ps-mini .p-city.route-city .route-marker small{font-size:6.8pt;color:#111}
+.p-document .p-city.route-city .route-place,.ps-mini .p-city.route-city .route-place{padding:0;border:0;font-size:8pt}
+.p-document .p-city.route-city .route-origin,.ps-mini .p-city.route-city .route-origin{outline:1.2pt solid #111;outline-offset:-1.2pt}
+@media(max-width:480px){.city.route-city{gap:5px;padding:5px}.city.route-city .route-cell{min-height:70px;font-size:12px}.route-legend{gap:8px}.route-legend .route-north{padding-right:8px}}
+/* Yazdırma havuzunda çoklu filtreler */
+.ps-filters{align-items:start}
+.ps-filterbox{background:var(--card);border:1px solid var(--line);padding:0;margin:0;border-radius:12px;min-width:0}
+.ps-filterbox summary{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:11px 10px;color:var(--ink);font-size:13px;font-weight:650;cursor:pointer;list-style:none}
+.ps-filterbox summary::-webkit-details-marker{display:none}
+.ps-filterbox summary::after{content:'▾';margin-left:auto;color:var(--mut)}
+.ps-filterbox[open] summary::after{content:'▴'}
+.ps-filterbox summary b{margin-left:auto;color:var(--blue);font-weight:650;font-size:11px;background:var(--tint);border-radius:11px;padding:3px 7px}
+.ps-filtertools{display:flex;gap:6px;flex-wrap:wrap;padding:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+.ps-filtertools button{padding:5px 6px;min-height:30px;font-size:10.5px;color:var(--blue);flex:1}
+.ps-filterlist{max-height:255px;overflow-y:auto;scrollbar-width:thin;padding:6px}
+.ps-filterlist .ps-filterchoice{display:flex;align-items:flex-start;gap:8px;cursor:pointer;padding:7px 5px;border-radius:6px;color:var(--ink);font-size:12px;line-height:1.4;font-weight:500}
+.ps-filterchoice:hover{background:var(--tint)}.ps-filterchoice input{padding:0;margin:1px 0 0;min-width:16px;width:16px;height:16px;accent-color:#5144d9;cursor:pointer}
+.ps-filter-note{font-size:11.5px;color:var(--mut);margin:0 0 10px;line-height:1.4}
+.wg-clue{text-align:center;background:var(--bg);border-radius:12px;padding:18px 12px;margin:16px 0}.wg-clue h2{margin:5px 0;font-size:22px}.wg-clue p{margin:0;color:var(--mut);font-size:13px}
+.wg-missing,.wp-missing{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin:18px auto}
+.wg-missing .wg-fixed,.wg-missing .wg-letter{display:grid;place-items:center;box-sizing:border-box;width:43px;height:48px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:22px;font-weight:750;text-align:center;padding:0;text-transform:uppercase}.wg-missing .wg-letter{background:var(--card);border:2px solid #8580ef}
+.wg-letter:focus-visible{outline:2px solid #5144d9!important;outline-offset:-2px}.wg-letter.correct{background:#e5fbf2!important;color:#066c54!important;border-color:#07866a!important}.wg-letter.bad{background:#fee7ec!important;color:#a51f3d!important;border-color:#c63854!important}
+.wg-cross{border-collapse:collapse;table-layout:fixed;width:min(100%,calc(var(--cols)*42px));margin:16px auto;color:var(--ink)}
+.wg-cross td{padding:0;text-align:center;vertical-align:middle;height:min(42px,calc((100vw - 64px)/var(--cols)))}
+.wg-cross .wg-answercell,.wg-cross .wg-cluecell{border:1px solid #8994ab}
+.wg-cross .wg-cluecell{background:var(--tint);border:1.5px solid var(--blue)}.wg-cross .wg-cluecell button{display:flex;align-items:center;justify-content:center;gap:2px;background:none;border:0;border-radius:0;font-size:13px;color:var(--blue);min-height:0;width:100%;height:100%;padding:0;line-height:1}
+.wg-cross .wg-cluecell button span{font-size:19px;line-height:1}
+.wg-cross .wg-answercell input{box-sizing:border-box;border:0;border-radius:0;width:100%;height:100%;min-width:0;padding:0;background:var(--card);color:var(--ink);font-size:20px;text-align:center;font-weight:700;text-transform:uppercase;display:block;outline-offset:-2px}
+.wg-cross .wg-answercell input.word-active{background:var(--tint)}.wg-cross .wg-block{border:0;background:transparent}
+.wg-clues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.wg-clues button{font-size:13px;text-align:left;line-height:1.35;padding:8px 10px;min-height:39px}.wg-clues b{color:var(--blue);margin-right:5px}.wg-clues small{display:block;color:var(--mut);font-weight:400}.wg-clues .clue-active{background:var(--tint);border-color:var(--blue)}
+.wp-missing{justify-content:flex-start;gap:1mm;margin:1.4mm 0}.wp-missing .wg-fixed,.wp-missing .wg-empty{display:grid;place-items:center;width:6.2mm;height:6.2mm;box-sizing:border-box;border:.55pt solid #777;font-size:10pt;font-weight:bold;text-align:center}.wp-missing .wg-empty{border:1pt solid #111}
+.wp-cross{border-collapse:collapse;table-layout:fixed;width:calc(var(--cols)*6.6mm);max-width:100%;margin:1.7mm auto;color:#111;background:white}
+.wp-cross td{height:6.6mm;box-sizing:border-box;padding:0;vertical-align:middle;text-align:center;font:8.4pt/1 Arial,sans-serif}
+.wp-cross .wg-answercell{border:.65pt solid #222;background:#fff}
+.wp-cross .wg-cluecell{border:1.2pt solid #111;color:#111;background:#eee;font-weight:700;white-space:nowrap}
+.wp-cross .wg-cluecell b{margin-right:.55mm}.wp-cross .wg-cluecell span{font-size:10pt}
+.wp-cross .wg-block{border:0;background:transparent}
+.wp-clues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7mm 1.6mm;font-size:8.4pt;line-height:1.24;margin-top:1.4mm;overflow-wrap:break-word}
+.wp-clues div{padding:0}.wp-clues b{color:#111;white-space:nowrap}.wp-clues small{font-size:7.5pt;color:#333;white-space:nowrap}
+.wp-instructions{font-size:8.2pt;line-height:1.26;margin:.7mm 0;color:#333}.p-document .wp-cross{break-inside:avoid;page-break-inside:avoid}.p-document .wp-clues{break-inside:avoid;page-break-inside:avoid}
+@media(max-width:480px){.wg-missing{gap:4px}.wg-missing .wg-fixed,.wg-missing .wg-letter{width:34px;height:42px;font-size:19px}.wg-cross .wg-answercell input{font-size:17px}.wg-cross .wg-cluecell button{font-size:11px}.wg-cross .wg-cluecell button span{font-size:15px}.wg-clues{gap:5px}.wg-clues button{padding:6px;font-size:12px}.wg-cross td{height:min(42px,calc((100vw - 62px)/var(--cols)))}}
+@media print{#printSheet .wp-cross{width:calc(var(--cols)*6.6mm);max-width:100%;margin:1.7mm auto}#printSheet .wp-cross td{height:6.6mm}#printSheet .wp-cross .wg-cluecell{background:#eee!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}#printSheet .wp-clues{font-size:8.4pt}#printSheet .wp-missing{gap:1mm}}
+
+.ps-filterchoice .ps-choice-label{flex:1;min-width:0;overflow-wrap:anywhere}
+.ps-facet-count{display:inline-block;flex:none;min-width:24px;text-align:center;font-size:10.5px;font-weight:650;padding:1px 4px;border:1px solid var(--line);border-radius:9px;color:var(--mut);line-height:1.35;background:var(--bg);font-variant-numeric:tabular-nums}
+.ps-filterlist .ps-filterchoice.ps-unavailable{color:var(--mut);opacity:.52;cursor:not-allowed}
+.ps-filterlist .ps-filterchoice.ps-unavailable:hover{background:transparent}
+.ps-filterchoice.ps-unavailable input:disabled{cursor:not-allowed;opacity:.6}
+.ps-filterlist .ps-filterchoice.ps-checked-empty{cursor:pointer;opacity:.78}
+.ps-filterlist .ps-filterchoice.ps-checked-empty:hover{background:var(--tint)}
+.ps-filtertools button:disabled{opacity:.48;cursor:not-allowed}
+.pool-summary{font-size:12px;line-height:1.5;color:var(--mut);margin:8px 2px 0}.pool-summary b{color:var(--ink)}
+.p-document .p-crossword-question{display:block;width:100%;position:relative;clear:both;margin:2mm 0;padding:2mm 0 2.5mm 6.5mm;border-bottom:.55pt solid #aaa;break-inside:avoid;page-break-inside:avoid}
+.wp-puzzle-layout{width:100%;color:#111;background:white;break-inside:avoid;page-break-inside:avoid}
+.wp-print-grid{display:block;margin:1.5mm auto 2mm;max-width:100%;height:auto;break-inside:avoid;page-break-inside:avoid;overflow:visible}
+.wp-puzzle-layout .wp-cross{margin:1.5mm auto 2mm;max-width:100%;table-layout:fixed}
+.wp-puzzle-layout .wp-cross td{width:6.6mm;height:6.6mm}
+.wp-puzzle-layout .wp-clue-heading{font-size:10pt;font-weight:bold;color:#111;margin:0 0 1mm}
+.wp-clue-table{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff;color:#111;break-inside:avoid;page-break-inside:avoid}
+.wp-clue-table th,.wp-clue-table td{width:50%;text-align:left;vertical-align:top;color:#111;background:#fff;padding:.5mm 1.6mm .5mm 0;font:9.5pt/1.35 Arial,sans-serif;white-space:normal;overflow-wrap:break-word}
+.wp-clue-table th{font-weight:700;font-size:9pt;border-bottom:.6pt solid #888;padding-bottom:1mm}
+.wp-clue-table .wp-clue-row{display:block!important;visibility:visible!important;color:#111;line-height:1.3;min-height:4.5mm}
+.wp-clue-table .wp-clue-row b{color:#111;font-size:10pt;white-space:nowrap}
+.wp-clue-table .wp-clue-row small{color:#333;font-size:9pt;white-space:nowrap}
+.wp-puzzle-title{font-size:11pt;font-weight:700;margin:0 0 .7mm;color:#111}
+.wp-instructions{color:#111;font-size:9pt}
+.ps-mini .wp-puzzle-layout .wp-cross{margin:1mm auto}
+@media print{
+ #printSheet .p-crossword-question,#printSheet .wp-puzzle-layout,#printSheet .wp-print-grid,#printSheet .wp-cross,#printSheet .wp-clue-table{break-inside:avoid!important;page-break-inside:avoid!important}
+ #printSheet .wp-clue-table{display:table!important;width:100%!important;table-layout:fixed!important}
+ #printSheet .wp-clue-table th,#printSheet .wp-clue-table td{display:table-cell!important;visibility:visible!important;color:#111!important;background:#fff!important}
+ #printSheet .wp-clue-row{display:block!important;visibility:visible!important;color:#111!important;background:#fff!important}
+ #printSheet .wp-cross .wg-answercell,#printSheet .wp-cross .wg-cluecell{border:1px solid #111!important}
+ #printSheet .wp-cross .wg-cluecell{color:#111!important}
+}
 </style>
-<header><button class="brand" onclick="go(21)"><b>A1</b> İngilizce Defterim</button><details><summary>Ayarlar</summary><div class="row"><select aria-label="Dinleme hızı" id="rate" onchange="s.rate=this.value;save()"><option value=".65">Ses ×0,65</option><option value=".85">Ses ×0,85</option><option value="1">Ses ×1</option></select><button onclick="s.dark=!s.dark;theme();save()" aria-label="Temayı değiştir">◐ Tema</button><button onclick="reset()">İlerlemeyi sıfırla</button></div></details></header>
-<div class="layout"><nav></nav><main><select id="mobile" aria-label="Çalışma seç" onchange="go(+this.value)"></select><div id="screen"></div></main></div><div role="status" id="notice"></div>
+<header><button class="brand" onclick="if(printOpen)closePrint();go(21)"><b>A1</b> İngilizce Defterim</button><div class="row"><button class="ps-launch" onclick="openPrint()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM18 12h1"/></svg> Yazdır</button><details><summary>Ayarlar</summary><div class="row"><select aria-label="Dinleme hızı" id="rate" onchange="s.rate=this.value;save()"><option value=".65">Ses ×0,65</option><option value=".85">Ses ×0,85</option><option value="1">Ses ×1</option></select><button onclick="s.dark=!s.dark;theme();save()" aria-label="Temayı değiştir">◐ Tema</button><button onclick="reset()">İlerlemeyi sıfırla</button></div></details></div></header>
+<div class="layout"><nav></nav><main><select id="mobile" aria-label="Çalışma seç" onchange="go(+this.value)"></select><div id="screen"></div></main></div><main id="printStudio" hidden></main><main id="paperPreview" hidden></main><div id="printSheet"></div><div role="status" id="notice"></div>
 <script>
 const D=[[{"id": 1, "section": "mcq-1", "text": "Choose the correct answer: \"My name ___ Ayşe.\"", "tts": "My name is Ayşe.", "options": {"A": "am", "B": "is", "C": "are"}, "correct": "B", "hint": "\"My name\" tekil (it) bir öznedir.", "exp": "\"My name\" tekil (it) olduğu için \"is\" kullanılır."}, {"id": 2, "section": "mcq-1", "text": "Choose the correct answer: \"They ___ students.\"", "tts": "They are students.", "options": {"A": "is", "B": "am", "C": "are"}, "correct": "C", "hint": "Çoğul öznelerde hangi to be fiili kullanılır?", "exp": "Çoğul \"They\" öznesi ile \"are\" kullanılır."}, {"id": 3, "section": "mcq-1", "text": "Choose the correct answer: \"I ___ from Türkiye.\"", "tts": "I am from Türkiye.", "options": {"A": "am", "B": "is", "C": "are"}, "correct": "A", "hint": "\"I\" öznesiyle her zaman aynı to be biçimi gelir.", "exp": "\"I\" öznesi ile her zaman \"am\" kullanılır."}, {"id": 4, "section": "mcq-1", "text": "Choose the correct answer: \"___ you speak English?\"", "tts": "Do you speak English?", "options": {"A": "Are", "B": "Do", "C": "Is"}, "correct": "B", "hint": "Cümlede eylem fiili (speak) var.", "exp": "Fiil (speak) içeren geniş zaman sorularında \"you\" ile \"Do\" yardımcı fiili kullanılır."}, {"id": 5, "section": "mcq-1", "text": "Choose the correct answer: \"She ___ like coffee.\"", "tts": "She doesn't like coffee.", "options": {"A": "don't", "B": "isn't", "C": "doesn't"}, "correct": "C", "hint": "\"She\" 3. tekil şahıstır ve fiil (like) içerir.", "exp": "Geniş zamanda \"he/she/it\" olumsuz cümlelerinde fiil öncesi \"doesn't\" gelir."}, {"id": 6, "section": "mcq-1", "text": "Choose the correct answer: \"He ___ to school every day.\"", "tts": "He goes to school every day.", "options": {"A": "go", "B": "goes", "C": "going"}, "correct": "B", "hint": "Geniş zamanda \"He\" ile fiil -s/-es alır.", "exp": "Geniş zamanda \"he/she/it\" ile olumlu cümlede fiil -s/-es alır (go → goes)."}, {"id": 7, "section": "mcq-1", "text": "Choose the correct answer: \"There ___ a book on the table.\"", "tts": "There is a book on the table.", "options": {"A": "are", "B": "am", "C": "is"}, "correct": "C", "hint": "\"a book\" tekildir.", "exp": "Tekil isimlerden (a book) önce \"There is\" kullanılır."}, {"id": 8, "section": "mcq-1", "text": "Choose the correct answer: \"There ___ two chairs in the room.\"", "tts": "There are two chairs in the room.", "options": {"A": "is", "B": "are", "C": "be"}, "correct": "B", "hint": "\"two chairs\" çoğuldur.", "exp": "Çoğul isimlerden (two chairs) önce \"There are\" kullanılır."}, {"id": 9, "section": "mcq-1", "text": "Choose the correct answer: \"This is ___ apple.\"", "tts": "This is an apple.", "options": {"A": "a", "B": "an", "C": "the"}, "correct": "B", "hint": "\"apple\" sesli harfle okunur.", "exp": "Sesli harfle okunan tekil sayılabilen kelimelerden (apple) önce \"an\" kullanılır."}, {"id": 10, "section": "mcq-1", "text": "Choose the correct answer: \"These are ___ shoes.\"", "tts": "These are my shoes.", "options": {"A": "my", "B": "me", "C": "I"}, "correct": "A", "hint": "İsimden (shoes) önce iyelik sıfatı gerekir.", "exp": "İsimden (shoes) önce iyelik sıfatı \"my\" (benim) kullanılır."}, {"id": 11, "section": "mcq-1", "text": "Choose the correct answer: \"___ is your birthday?\"", "tts": "When is your birthday?", "options": {"A": "Who", "B": "When", "C": "Where"}, "correct": "B", "hint": "Doğum günü bir zamandır.", "exp": "Zaman (doğum günü tarihi) sorarken \"When\" (Ne zaman) kullanılır."}, {"id": 12, "section": "mcq-1", "text": "Choose the correct answer: \"___ are you?\" \"I'm fine, thanks.\"", "tts": "How are you? I'm fine, thanks.", "options": {"A": "How", "B": "What", "C": "Who"}, "correct": "A", "hint": "Cevap \"I'm fine, thanks.\" (İyiyim, teşekkürler).", "exp": "Hâl hatır sorarken \"How are you?\" kalıbı kullanılır."}, {"id": 13, "section": "mcq-1", "text": "Choose the correct answer: \"The bank is ___ the supermarket and the café.\"", "tts": "The bank is between the supermarket and the café.", "options": {"A": "under", "B": "between", "C": "on"}, "correct": "B", "hint": "İki yerin ortasını/arasını belirtir.", "exp": "İki yerin arasında anlamında \"between ... and ...\" kullanılır."}, {"id": 14, "section": "mcq-1", "text": "Choose the correct answer: \"I get up ___ seven o'clock.\"", "tts": "I get up at seven o'clock.", "options": {"A": "at", "B": "in", "C": "on"}, "correct": "A", "hint": "Tam saatlerden önce hangi edat gelir?", "exp": "Tam saatlerden önce \"at\" edatı kullanılır."}, {"id": 15, "section": "mcq-1", "text": "Choose the correct answer: \"We have English ___ Monday.\"", "tts": "We have English on Monday.", "options": {"A": "at", "B": "in", "C": "on"}, "correct": "C", "hint": "Gün isimlerinden önce hangi edat gelir?", "exp": "Günlerden önce \"on\" edatı kullanılır."}, {"id": 16, "section": "mcq-2", "text": "Choose the correct answer: \"She is wearing a ___.\"", "tts": "She is wearing a blouse.", "options": {"A": "blouse", "B": "breakfast", "C": "kitchen"}, "correct": "A", "hint": "\"wear\" fiili giymek demektir.", "exp": "\"wear\" (giymek) fiiliyle kıyafet olan \"blouse\" (bluz) uyumludur."}, {"id": 17, "section": "mcq-2", "text": "What does \"coat\" mean?", "tts": "coat", "options": {"A": "Etek", "B": "Palto", "C": "Eldiven"}, "correct": "B", "hint": "Kışın giyilen kalın dış giysi.", "exp": "\"coat\" = palto / kaban demektir."}, {"id": 18, "section": "mcq-2", "text": "What does \"scarf\" mean?", "tts": "scarf", "options": {"A": "Atkı", "B": "Kravat", "C": "Çorap"}, "correct": "A", "hint": "Kışın boyna sarılır.", "exp": "\"scarf\" = atkı / eşarp demektir."}, {"id": 19, "section": "mcq-2", "text": "What does \"gloves\" mean?", "tts": "gloves", "options": {"A": "Ayakkabı", "B": "Eldiven", "C": "Gözlük"}, "correct": "B", "hint": "Soğukta ellere takılır.", "exp": "\"gloves\" = eldiven demektir."}, {"id": 20, "section": "mcq-2", "text": "What does \"dress\" mean?", "tts": "dress", "options": {"A": "Elbise", "B": "Ceket", "C": "Şapka"}, "correct": "A", "hint": "Tek parça kadın kıyafeti.", "exp": "\"dress\" = elbise demektir."}, {"id": 21, "section": "mcq-2", "text": "What does \"jewellery\" mean?", "tts": "jewellery", "options": {"A": "Takı", "B": "Kıyafet", "C": "Çanta"}, "correct": "A", "hint": "Kolye, yüzük, bileklik gibi eşyalar.", "exp": "\"jewellery\" = takı / mücevher demektir."}, {"id": 22, "section": "mcq-2", "text": "Choose the correct verb: \"I ___ a blue T-shirt.\"", "tts": "I wear a blue T-shirt.", "options": {"A": "wear", "B": "carry", "C": "do"}, "correct": "A", "hint": "Üzerinde taşımak/giymek.", "exp": "Kıyafetler için \"wear\" (giymek) fiili kullanılır."}, {"id": 23, "section": "mcq-2", "text": "Choose the correct verb: \"I ___ my school bag.\"", "tts": "I carry my school bag.", "options": {"A": "wear", "B": "carry", "C": "put on"}, "correct": "B", "hint": "Çanta giyilmez, taşınır.", "exp": "Çanta taşımak için \"carry\" fiili kullanılır."}, {"id": 24, "section": "mcq-2", "text": "What is the opposite of \"big\"?", "tts": "big, small", "options": {"A": "Tall", "B": "Small", "C": "Long"}, "correct": "B", "hint": "\"büyük\" kelimesinin zıttı.", "exp": "\"big\" (büyük) kelimesinin zıttı \"small\" (küçük)."}, {"id": 25, "section": "mcq-2", "text": "What is the opposite of \"expensive\"?", "tts": "expensive, cheap", "options": {"A": "Cheap", "B": "Beautiful", "C": "New"}, "correct": "A", "hint": "\"pahalı\" kelimesinin zıttı.", "exp": "\"expensive\" (pahalı) kelimesinin zıttı \"cheap\" (ucuz)."}, {"id": 26, "section": "mcq-3", "text": "Choose the correct answer: \"How many brothers ___ you have?\"", "tts": "How many brothers do you have?", "options": {"A": "are", "B": "do", "C": "does"}, "correct": "B", "hint": "\"you\" öznesi ve \"have\" fiili var.", "exp": "\"you\" öznesi ve \"have\" fiiliyle soru kurarken \"do\" kullanılır."}, {"id": 27, "section": "mcq-3", "text": "Choose the correct answer: \"My mother's sister is my ___.\"", "tts": "My mother's sister is my aunt.", "options": {"A": "aunt", "B": "uncle", "C": "cousin"}, "correct": "A", "hint": "Annenin kız kardeşi.", "exp": "Annenin kız kardeşi teyzedir (aunt)."}, {"id": 28, "section": "mcq-3", "text": "Choose the correct answer: \"I can ___ a bicycle.\"", "tts": "I can ride a bicycle.", "options": {"A": "rides", "B": "riding", "C": "ride"}, "correct": "C", "hint": "\"can\" sonrasında fiil yalın (V1) gelir.", "exp": "\"can\" modalından sonra fiil yalın (V1) gelir: ride."}, {"id": 29, "section": "mcq-3", "text": "Choose the correct answer: \"Would you like ___ tea?\"", "tts": "Would you like some tea?", "options": {"A": "some", "B": "any", "C": "a"}, "correct": "A", "hint": "Kibar ikram/teklif sorularında kullanılır.", "exp": "İkram ve teklif sorularında (\"Would you like...?\") \"some\" kullanılır."}, {"id": 30, "section": "mcq-3", "text": "Choose the correct answer: \"I usually ___ breakfast at 8.\"", "tts": "I usually have breakfast at 8.", "options": {"A": "have", "B": "has", "C": "having"}, "correct": "A", "hint": "\"I\" öznesiyle \"have breakfast\".", "exp": "Kahvaltı yapmak \"have breakfast\" kalıbıdır; \"I\" ile \"have\" kullanılır."}, {"id": 31, "section": "mcq-3", "text": "Choose the correct answer: \"Can you help me?\"", "tts": "Can you help me? Yes, of course.", "options": {"A": "Yes, of course.", "B": "I'm twenty.", "C": "It's blue."}, "correct": "A", "hint": "Yardım isteğine olumlu cevap.", "exp": "Yardım isteğine uygun cevap \"Yes, of course.\" (Evet, tabii ki)."}, {"id": 32, "section": "mcq-3", "text": "Choose the correct answer: \"How much is this T-shirt?\"", "tts": "How much is this T-shirt? It's 200 lira.", "options": {"A": "It's Monday.", "B": "It's 200 lira.", "C": "I'm from Kayseri."}, "correct": "B", "hint": "\"How much\" fiyat sorar.", "exp": "\"How much...?\" fiyat sorar: \"It's 200 lira.\""}, {"id": 33, "section": "mcq-3", "text": "Choose the correct answer: \"I'm interested ___ music.\"", "tts": "I'm interested in music.", "options": {"A": "on", "B": "at", "C": "in"}, "correct": "C", "hint": "Bir şeye ilgi duymak: interested ...", "exp": "\"interested in\" (ilgi duymak) sabit edatlı kalıptır."}, {"id": 34, "section": "mcq-3", "text": "Choose the correct answer: \"She gets on well ___ her friends.\"", "tts": "She gets on well with her friends.", "options": {"A": "with", "B": "at", "C": "of"}, "correct": "A", "hint": "Biriyle iyi anlaşmak.", "exp": "\"get on well with someone\" (biriyle iyi anlaşmak) kalıbıdır."}, {"id": 35, "section": "mcq-3", "text": "Choose the correct answer: \"I'm not able to attend.\" means:", "tts": "I'm not able to attend.", "options": {"A": "Katılmak istemiyorum.", "B": "Katılamıyorum.", "C": "Geç kalıyorum."}, "correct": "B", "hint": "\"not able to\" yapamamak demektir.", "exp": "\"not able to\" = -ememek (yapamamak), \"attend\" = katılmak."}, {"id": 36, "section": "mcq-3", "text": "Choose the correct answer: \"change your mind\" means:", "tts": "change your mind", "options": {"A": "Fikrini değiştirmek", "B": "Zaman geçirmek", "C": "Şaka yapmak"}, "correct": "A", "hint": "mind = zihin / fikir.", "exp": "\"change your mind\" = fikrini değiştirmek."}, {"id": 37, "section": "mcq-3", "text": "Choose the correct answer: \"spend time\" means:", "tts": "spend time", "options": {"A": "Para kazanmak", "B": "Zaman geçirmek", "C": "Eve gitmek"}, "correct": "B", "hint": "spend = harcamak / geçirmek.", "exp": "\"spend time\" = zaman geçirmek."}, {"id": 38, "section": "mcq-3", "text": "Choose the correct answer: \"make jokes\" means:", "tts": "make jokes", "options": {"A": "Şaka yapmak", "B": "Ders çalışmak", "C": "Alışveriş yapmak"}, "correct": "A", "hint": "joke = şaka.", "exp": "\"make jokes\" = şaka yapmak."}, {"id": 39, "section": "mcq-3", "text": "Choose the correct answer: \"graduation\" means:", "tts": "graduation", "options": {"A": "Tatil", "B": "Mezuniyet", "C": "Doğum günü"}, "correct": "B", "hint": "Okulu bitirme töreni.", "exp": "\"graduation\" = mezuniyet."}, {"id": 40, "section": "mcq-3", "text": "Choose the correct answer: \"try on\" means:", "tts": "try on", "options": {"A": "Denemek (kıyafet)", "B": "Taşımak", "C": "Ütülemek"}, "correct": "A", "hint": "Mağazada kıyafet almadan önce yapılır.", "exp": "\"try on\" = kıyafet/ayakkabı denemek."}, {"id": 41, "section": "mcq-4", "reading": true, "text": "Where does Emma live?", "tts": "Where does Emma live? She lives in London.", "options": {"A": "Paris", "B": "London", "C": "Rome"}, "correct": "B", "hint": "Metindeki \"I live in...\" cümlesine bakın.", "exp": "Metinde \"I live in London.\" yazıyor."}, {"id": 42, "section": "mcq-4", "reading": true, "text": "How old is Emma?", "tts": "How old is Emma?", "options": {"A": "20", "B": "12", "C": "30"}, "correct": "A", "hint": "\"twenty\" sayısını hatırlayın.", "exp": "Metinde \"I'm twenty years old.\" (20 yaşında) yazıyor."}, {"id": 43, "section": "mcq-4", "reading": true, "text": "Where does Emma work?", "tts": "Where does Emma work?", "options": {"A": "In a school", "B": "In a hospital", "C": "In a shop"}, "correct": "C", "hint": "Metindeki \"I work in...\" cümlesine bakın.", "exp": "Metinde \"I work in a shop.\" (bir dükkânda) yazıyor."}, {"id": 44, "section": "mcq-4", "reading": true, "text": "What does Emma like?", "tts": "What does Emma like?", "options": {"A": "Music", "B": "Football", "C": "Cooking"}, "correct": "A", "hint": "Metindeki \"I like...\" cümlesine bakın.", "exp": "Metinde \"I like music\" yazıyor."}, {"id": 45, "section": "mcq-4", "reading": true, "text": "When does Emma go to the gym?", "tts": "When does Emma go to the gym?", "options": {"A": "On Mondays", "B": "On Saturdays", "C": "Every day"}, "correct": "B", "hint": "Metindeki son kelimeye dikkat edin.", "exp": "Metinde \"I go to the gym on Saturdays.\" (cumartesileri) yazıyor."}, {"id": 46, "section": "mcq-4", "text": "Choose the correct question for this answer: \"I'm from Kayseri.\"", "tts": "Where are you from? I'm from Kayseri.", "options": {"A": "Where are you from?", "B": "How old are you?", "C": "What is your job?"}, "correct": "A", "hint": "Bir şehir/memleket söylenmiş.", "exp": "Memleket/nereli olduğunu sorarken \"Where are you from?\" kullanılır."}, {"id": 47, "section": "mcq-4", "text": "Choose the correct question for this answer: \"She is my sister.\"", "tts": "Who is she? She is my sister.", "options": {"A": "Where is she?", "B": "Who is she?", "C": "How is she?"}, "correct": "B", "hint": "Bir kişinin kim olduğu söylenmiş.", "exp": "Kişi kimliği sorarken \"Who is she?\" (O kim?) kullanılır."}, {"id": 48, "section": "mcq-4", "text": "Choose the correct answer: \"What time is it?\" (07:30)", "tts": "It's half past seven.", "options": {"A": "It's half past seven.", "B": "It's half past eight.", "C": "It's seven o'clock."}, "correct": "A", "hint": "07:30 = yedi buçuk.", "exp": "Buçuk saatler \"half past + saat\" ile söylenir (07:30 = half past seven)."}, {"id": 49, "section": "mcq-4", "text": "Choose the correct answer: \"I'm wearing a coat because it is ___.\"", "tts": "I'm wearing a coat because it is cold.", "options": {"A": "hot", "B": "cold", "C": "sunny"}, "correct": "B", "hint": "Palto hangi havada giyilir?", "exp": "Palto (coat) hava soğuk (cold) olduğunda giyilir."}, {"id": 50, "section": "mcq-4", "text": "Choose the correct answer: \"He doesn't ___ meat.\"", "tts": "He doesn't eat meat.", "options": {"A": "eats", "B": "eating", "C": "eat"}, "correct": "C", "hint": "\"doesn't\" sonrasında fiil -s almaz.", "exp": "\"doesn't\" yardımcı fiilinden sonra fiil yalın (V1) kullanılır: eat."}], [{"id": 1, "section": "fill-1", "template": "Hello! My name {{0}} Zeynep and I {{1}} from Türkiye.", "answers": [["is"], ["am"]], "hint": "\"My name\" tekil, \"I\" birinci tekil şahıs.", "exp": "\"My name\" -> is, \"I\" -> am."}, {"id": 2, "section": "fill-1", "template": "They {{0}} my best friends. We go to the same school.", "answers": [["are"]], "hint": "\"They\" çoğul özne.", "exp": "\"They\" çoğul öznesi ile \"are\" kullanılır."}, {"id": 3, "section": "fill-1", "template": "{{0}} your father a doctor? No, he {{1}}. He is an engineer.", "answers": [["is"], ["isn't", "is not"]], "hint": "Soru başında Is, olumsuz kısa cevapta isn't.", "exp": "Tekil özne soru başında \"Is\", olumsuz kısa cevapta \"isn't\"."}, {"id": 4, "section": "fill-1", "template": "The weather {{0}} very cold today. Put on your coat!", "answers": [["is"]], "hint": "\"The weather\" tekildir.", "exp": "\"The weather\" tekil (it) olduğu için \"is\"."}, {"id": 5, "section": "fill-1", "template": "We {{0}} late for the English class. Let's hurry up.", "answers": [["are"]], "hint": "\"We\" çoğuldur.", "exp": "\"We\" çoğul öznesi ile \"are\"."}, {"id": 6, "section": "fill-1", "template": "I {{0}} twenty years old, and my sister {{1}} sixteen.", "answers": [["am"], ["is"]], "hint": "\"I\" -> am, \"my sister\" -> is.", "exp": "\"I\" -> am, \"my sister\" (she) -> is."}, {"id": 7, "section": "fill-1", "template": "Where {{0}} the keys? I can't find them on the table.", "answers": [["are"]], "hint": "\"the keys\" çoğul (anahtarlar).", "exp": "\"the keys\" çoğul olduğu için \"are\"."}, {"id": 8, "section": "fill-1", "template": "This book {{0}} very interesting, but it is a bit expensive.", "answers": [["is"]], "hint": "\"This book\" tekil.", "exp": "\"This book\" tekil olduğu için \"is\"."}, {"id": 9, "section": "fill-2", "template": "This is my brother. {{0}} name is Kerem.", "answers": [["his"]], "hint": "Erkek (brother) için \"onun\".", "exp": "Erkek (brother) için iyelik sıfatı \"His\" (onun)."}, {"id": 10, "section": "fill-2", "template": "Ayşe is a good student. {{0}} always does {{1}} homework on time.", "answers": [["she"], ["her"]], "hint": "Ayşe için özne zamiri ve iyelik sıfatı.", "exp": "Ayşe için özne zamiri \"She\", iyelik sıfatı \"her\"."}, {"id": 11, "section": "fill-2", "template": "We live in Ankara. {{0}} house is near the city center.", "answers": [["our"]], "hint": "\"We\" -> bizim.", "exp": "\"We\" öznesinin iyelik sıfatı \"Our\" (bizim)."}, {"id": 12, "section": "fill-2", "template": "Look at that cat! {{0}} eyes are bright green.", "answers": [["its"]], "hint": "Hayvan için kesme işaretsiz \"onun\".", "exp": "Hayvan/cansız için iyelik sıfatı \"Its\" (onun - kesme işaretsiz!)."}, {"id": 13, "section": "fill-2", "template": "Ali and Can are brothers. {{0}} parents are teachers.", "answers": [["their"]], "hint": "\"Ali and Can\" = onların.", "exp": "\"Ali and Can\" (they) için iyelik sıfatı \"Their\" (onların)."}, {"id": 14, "section": "fill-2", "template": "\"Is this {{0}} pencil, Elif?\" - \"Yes, thank you. It is mine.\"", "answers": [["your"]], "hint": "Elif'e hitaben \"senin\".", "exp": "Karşıdaki kişiye sorulduğu için \"your\" (senin)."}, {"id": 15, "section": "fill-2", "template": "My friends and I love football. {{0}} play every Sunday.", "answers": [["we"]], "hint": "Arkadaşlarım ve ben = biz.", "exp": "\"My friends and I\" = \"We\" (biz)."}, {"id": 16, "section": "fill-3", "template": "I eat {{0}} apple and {{1}} banana every morning.", "answers": [["an"], ["a"]], "hint": "apple sesli, banana sessiz başlar.", "exp": "apple sesli okunduğu için \"an\", banana sessiz okunduğu için \"a\"."}, {"id": 17, "section": "fill-3", "template": "My uncle is {{0}} architect in Istanbul.", "answers": [["an"]], "hint": "Meslek öncesi, \"architect\" sesli başlar.", "exp": "Mesleklerde sesli harfle başlayan \"architect\" öncesi \"an\"."}, {"id": 18, "section": "fill-3", "template": "Look at {{0}} birds high up in the sky! (uzaktaki çoğul)", "answers": [["those"]], "hint": "Uzaktaki çoğul = şunlar.", "exp": "Uzaktaki çoğul nesneler için \"those\" (şunlar)."}, {"id": 19, "section": "fill-3", "template": "Can you pass me {{0}} salt on the table, please?", "answers": [["the"]], "hint": "Masadaki belirli tuz.", "exp": "Masadaki belirli tuzdan bahsedildiği için \"the\"."}, {"id": 20, "section": "fill-3", "template": "{{0}} is my new smartphone right here in my hand. (yakındaki tekil)", "answers": [["this"]], "hint": "Yakındaki tekil = bu.", "exp": "Yakındaki tekil nesne için \"This\" (bu)."}, {"id": 21, "section": "fill-3", "template": "She wants to buy {{0}} umbrella because it is raining.", "answers": [["an"]], "hint": "\"umbrella\" sesli okunur.", "exp": "\"umbrella\" sesli harfle okunduğu için \"an\"."}, {"id": 22, "section": "fill-3", "template": "Are {{0}} your shoes next to the door? (yakındaki çoğul)", "answers": [["these"]], "hint": "Yakındaki çoğul = bunlar.", "exp": "Yakındaki çoğul nesneler için \"these\" (bunlar)."}, {"id": 23, "section": "fill-4", "template": "Sarah {{0}} long blonde hair and blue eyes.", "answers": [["has got"]], "hint": "Tekil \"Sarah\" için sahiplik.", "exp": "Tekil \"Sarah\" (she) için sahiplik: \"has got\"."}, {"id": 24, "section": "fill-4", "template": "{{0}} twenty-five students in our classroom.", "answers": [["there are"]], "hint": "Çoğul isim için \"vardır\".", "exp": "Çoğul \"twenty-five students\" için varlık: \"There are\"."}, {"id": 25, "section": "fill-4", "template": "I {{0}} a car, so I take the bus to work every day. (olumsuz)", "answers": [["haven't got", "have not got"]], "hint": "\"I\" için olumsuz sahiplik.", "exp": "\"I\" için olumsuz sahiplik: \"haven't got\" (have not got)."}, {"id": 26, "section": "fill-4", "template": "{{0}} any milk in the fridge? I want to make coffee.", "answers": [["is there"]], "hint": "Sayılamayan \"milk\" ile soru.", "exp": "Sayılamayan \"milk\" ile soru: \"Is there...?\""}, {"id": 27, "section": "fill-4", "template": "They {{0}} two dogs and a parrot at home.", "answers": [["have got"]], "hint": "Çoğul \"They\" için sahiplik.", "exp": "Çoğul \"They\" için sahiplik: \"have got\"."}, {"id": 28, "section": "fill-4", "template": "{{0}} a big supermarket next to our apartment building.", "answers": [["there is"]], "hint": "Tekil \"a big supermarket\".", "exp": "Tekil \"a big supermarket\" için: \"There is\"."}, {"id": 29, "section": "fill-4", "template": "He {{0}} any brothers, he is an only child. (olumsuz)", "answers": [["hasn't got", "has not got"]], "hint": "\"He\" için olumsuz sahiplik.", "exp": "\"He\" için olumsuz sahiplik: \"hasn't got\" (has not got)."}, {"id": 30, "section": "fill-5", "template": "My mother {{0}} (drink) Turkish coffee every morning.", "answers": [["drinks"]], "hint": "\"My mother\" (she) -> fiil -s alır.", "exp": "\"My mother\" (she) -> fiil -s alır: drinks."}, {"id": 31, "section": "fill-5", "template": "We {{0}} (not/watch) television on weekday evenings.", "answers": [["don't watch", "do not watch"]], "hint": "\"We\" için geniş zaman olumsuz.", "exp": "\"We\" için olumsuz: don't watch / do not watch."}, {"id": 32, "section": "fill-5", "template": "{{0}} your brother {{1}} (play) the guitar?", "answers": [["does"], ["play"]], "hint": "Tekil özne soru başında Does, fiil yalın.", "exp": "\"your brother\" (he) ile soru başında \"Does\", fiil yalın \"play\"."}, {"id": 33, "section": "fill-5", "template": "The train {{0}} (leave) the station at 8:30 a.m.", "answers": [["leaves"]], "hint": "\"The train\" (it) -> fiil -s alır.", "exp": "\"The train\" (it) -> leaves."}, {"id": 34, "section": "fill-5", "template": "She {{0}} (study) English for two hours every day.", "answers": [["studies"]], "hint": "study -> y düşer, -ies eklenir.", "exp": "Ünsüz + y ile biten fiil -ies alır: study → studies."}, {"id": 35, "section": "fill-5", "template": "I {{0}} (not/like) spicy food at all.", "answers": [["don't like", "do not like"]], "hint": "\"I\" için olumsuz.", "exp": "\"I\" için olumsuz: don't like / do not like."}, {"id": 36, "section": "fill-5", "template": "What time {{0}} they {{1}} (wake) up on weekends?", "answers": [["do"], ["wake"]], "hint": "\"they\" ile yardımcı fiil \"do\".", "exp": "\"they\" ile \"do\", fiil yalın \"wake\"."}, {"id": 37, "section": "fill-5", "template": "Mr. Yılmaz {{0}} (teach) mathematics at a high school.", "answers": [["teaches"]], "hint": "-ch ile biten fiil -es alır.", "exp": "-ch ile biten fiil -es alır: teach → teaches."}, {"id": 38, "section": "fill-6", "template": "My birthday is {{0}} October.", "answers": [["in"]], "hint": "Aylardan önce hangi edat gelir?", "exp": "Aylardan önce \"in\" kullanılır."}, {"id": 39, "section": "fill-6", "template": "We have an important English exam {{0}} Tuesday.", "answers": [["on"]], "hint": "Günlerden önce hangi edat gelir?", "exp": "Günlerden önce \"on\" kullanılır."}, {"id": 40, "section": "fill-6", "template": "The meeting starts {{0}} 9 o'clock in the morning.", "answers": [["at"]], "hint": "Saatlerden önce hangi edat gelir?", "exp": "Saatlerden önce \"at\" kullanılır."}, {"id": 41, "section": "fill-6", "template": "The cat is sleeping {{0}} the table. (altında)", "answers": [["under"]], "hint": "altında", "exp": "\"altında\" = under."}, {"id": 42, "section": "fill-6", "template": "I usually go swimming {{0}} the summer.", "answers": [["in"]], "hint": "Mevsimlerden önce hangi edat gelir?", "exp": "Mevsimlerden önce \"in\" kullanılır."}, {"id": 43, "section": "fill-6", "template": "The bank is {{0}} the post office and the pharmacy. (arasında)", "answers": [["between"]], "hint": "İki yerin arasında", "exp": "İki yerin arasında = between."}, {"id": 44, "section": "fill-7", "template": "Listen! Somebody {{0}} (sing) a beautiful song.", "answers": [["is singing"]], "hint": "\"Listen!\" şu an devam eden eylem.", "exp": "\"Listen!\" şu anki eylem; \"somebody\" tekil -> is singing."}, {"id": 45, "section": "fill-7", "template": "I am sorry, I {{0}} (not/help) you right now because I am busy.", "answers": [["can't help", "cannot help"]], "hint": "şimdi yardım edemem (müsait değilim).", "exp": "\"şimdi yardım edemem\" -> can't help (cannot help)."}, {"id": 46, "section": "fill-7", "template": "Look! The children {{0}} (run) in the garden.", "answers": [["are running"]], "hint": "\"children\" çoğul; run -> running.", "exp": "\"Look!\" şimdiki zaman; \"children\" çoğul -> are running (çift 'n')."}, {"id": 47, "section": "fill-7", "template": "{{0}} you swim well? Yes, I {{1}}.", "answers": [["can"], ["can"]], "hint": "Yetenek sorusu ve kısa olumlu cevap.", "exp": "Yetenek sorusu \"Can you...?\", olumlu kısa cevap \"Yes, I can.\""}, {"id": 48, "section": "fill-7", "template": "She {{0}} (read) a newspaper in the living room at the moment.", "answers": [["is reading"]], "hint": "\"at the moment\" = şu anda.", "exp": "\"at the moment\" -> is reading."}, {"id": 49, "section": "fill-7", "template": "Penguins are birds, but they {{0}} fly.", "answers": [["can't", "cannot"]], "hint": "Olumsuz yetenek (-emezler).", "exp": "Olumsuz yetenek: can't (cannot)."}, {"id": 50, "section": "fill-7", "template": "What {{0}} you {{1}} (do) right now?", "answers": [["are"], ["doing"]], "hint": "\"right now\" şimdiki zaman sorusu.", "exp": "\"right now\" şimdiki zaman sorusu: What are you doing?"}], [{"id": 1, "category": "Clara's Life — Okuma", "statement": "Clara is twenty years old.", "answer": false, "explanation": "Yanlış: Clara is twenty-four. (Clara yirmi dört yaşındadır.)", "correctedSentence": "Clara is twenty-four years old."}, {"id": 2, "category": "Clara's Life — Okuma", "statement": "Clara lives in Manchester.", "answer": true, "explanation": "Doğru: Metinde 'I live in Manchester.' ifadesi yer alıyor."}, {"id": 3, "category": "Clara's Life — Okuma", "statement": "Clara works in a hospital.", "answer": false, "explanation": "Yanlış: She works in a library. (Kütüphanede çalışıyor.)", "correctedSentence": "She works in a library."}, {"id": 4, "category": "Clara's Life — Okuma", "statement": "Clara plays tennis on Sundays.", "answer": true, "explanation": "Doğru: Metinde 'I play tennis on Sundays.' ifadesi yer alıyor."}, {"id": 5, "category": "Dil Bilgisi — Çoğul İsimler", "statement": "The word 'glasses' is singular, so we say 'a glasses'.", "answer": false, "explanation": "Yanlış: 'Glasses' plural (çoğul) bir isimdir; önüne 'a' gelmez.", "correctedSentence": "Glasses are plural."}, {"id": 6, "category": "Dil Bilgisi — Çoğul İsimler", "statement": "In the plural form, 'box' becomes 'boxes'.", "answer": true, "explanation": "Doğru: Sonu -x ile biten isimler çoğul yapılırken -es alır (box → boxes)."}, {"id": 7, "category": "Dil Bilgisi — Edatlar", "statement": "We say 'I go to the park in Monday.'", "answer": false, "explanation": "Yanlış: Günlerle 'on' kullanılır → 'on Monday'.", "correctedSentence": "I go to the park on Monday."}, {"id": 8, "category": "Dil Bilgisi — Geniş Zaman", "statement": "She don't like coffee.", "answer": false, "explanation": "Yanlış: He/She/It özneleriyle olumsuz cümlede 'doesn't' kullanılır.", "correctedSentence": "She doesn't like coffee."}, {"id": 9, "category": "Dil Bilgisi — Edatlar", "statement": "We use 'in' with months and years (for example, 'in July', 'in 2026').", "answer": true, "explanation": "Doğru: Aylar ve yıllarla 'in' edatı kullanılır."}, {"id": 10, "category": "Clara's Life — Okuma", "statement": "Clara loves reading.", "answer": true, "explanation": "Doğru: Metinde 'I love reading' ifadesi geçiyor."}, {"id": 11, "category": "Dil Bilgisi — Geniş Zaman", "statement": "With 'I', 'you', 'we' and 'they', we use 'do' in Present Simple questions.", "answer": true, "explanation": "Doğru: I/You/We/They özneleriyle soru kurarken 'do' yardımcı fiili kullanılır."}, {"id": 12, "category": "Dil Bilgisi — Düzensiz Çoğullar", "statement": "The plural of 'child' is 'childs'.", "answer": false, "explanation": "Yanlış: 'Child' düzensiz bir isimdir; çoğul hali 'children' olur.", "correctedSentence": "The plural of 'child' is 'children'."}, {"id": 13, "category": "Dil Bilgisi — Geniş Zaman", "statement": "Do your father work in a bank?", "answer": false, "explanation": "Yanlış: 'Your father' (he) tekil olduğu için 'Does your father work in a bank?' olmalıdır.", "correctedSentence": "Does your father work in a bank?"}, {"id": 14, "category": "Dil Bilgisi — To Be", "statement": "We use 'am' with 'I' (for example, 'I am a student.').", "answer": true, "explanation": "Doğru: 'I' öznesi 'am' yardımcı fiilini alır."}, {"id": 15, "category": "Kelime Bilgisi", "statement": "The opposite of 'expensive' is 'cheap'.", "answer": true, "explanation": "Doğru: 'Expensive' (pahalı) kelimesinin zıttı 'cheap' (ucuz) kelimesidir."}], [{"id": 1, "category": "Clara's Life", "sentence": "Clara is ___ years old.", "answer": ["twenty-four", "24"], "hint": "İpucu: Metindeki yaş bilgisini yazın (İngilizce veya rakamla).", "explanation": "Doğru: Clara is twenty-four years old."}, {"id": 2, "category": "Clara's Life", "sentence": "She works in a ___.", "answer": ["library"], "hint": "İpucu: Kitapların bulunduğu çalışma yeri.", "explanation": "Doğru: She works in a library. (Kütüphanede çalışır.)"}, {"id": 3, "category": "Edatlar", "sentence": "I play tennis ___ Sundays.", "answer": ["on"], "hint": "İpucu: Haftanın günlerinden önce hangi edat gelir?", "explanation": "Doğru: Günlerle 'on' edatı kullanılır → on Sundays."}, {"id": 4, "category": "Geniş Zaman", "sentence": "She ___ like coffee.", "answer": ["doesn't", "does not"], "hint": "İpucu: He/She/It için olumsuz yardımcı fiil.", "explanation": "Doğru: She doesn't like coffee."}, {"id": 5, "category": "Geniş Zaman", "sentence": "___ your father work in a bank?", "answer": ["Does"], "hint": "İpucu: 'Your father' (he) için soru yardımcı fiili.", "explanation": "Doğru: Does your father work in a bank?"}, {"id": 6, "category": "Edatlar", "sentence": "Clara lives ___ Manchester.", "answer": ["in"], "hint": "İpucu: Şehir ve ülkelerden önce kullanılan edat.", "explanation": "Doğru: Şehirlerle 'in' edatı kullanılır → in Manchester."}, {"id": 7, "category": "Düzensiz Çoğullar", "sentence": "The plural of 'child' is ___.", "answer": ["children"], "hint": "İpucu: 'Child' kelimesinin düzensiz çoğulu.", "explanation": "Doğru: child → children."}, {"id": 8, "category": "Geniş Zaman", "sentence": "We ___ watch TV in the morning.", "answer": ["don't", "do not"], "hint": "İpucu: 'We' öznesi için olumsuz yardımcı fiil.", "explanation": "Doğru: We don't watch TV in the morning."}, {"id": 9, "category": "To Be", "sentence": "I ___ a student.", "answer": ["am", "'m"], "hint": "İpucu: 'I' öznesinin 'to be' biçimi.", "explanation": "Doğru: I am a student."}, {"id": 10, "category": "There is / are", "sentence": "There ___ two books on the table.", "answer": ["are"], "hint": "İpucu: Çoğul isimlerde (two books) hangi fiil kullanılır?", "explanation": "Doğru: Çoğul isimlerle 'are' kullanılır → There are two books on the table."}], [{"tr": "Benim adım Zeynep ve Türkiye'denim.", "en": "My name is Zeynep and I am from Türkiye."}, {"tr": "Kedinin gözleri parlak yeşil.", "en": "The cat's eyes are bright green.", "extra": "Its eyes are bright green."}, {"tr": "Banka, süpermarket ile kafe arasında.", "en": "The bank is between the supermarket and the café."}, {"tr": "Penguenler kuştur ama uçamazlar.", "en": "Penguins are birds, but they can't fly."}, {"tr": "Annem her sabah Türk kahvesi içer.", "en": "My mother drinks Turkish coffee every morning."}, {"tr": "Palto giyiyorum çünkü hava soğuk.", "en": "I'm wearing a coat because it is cold."}, {"tr": "Bu tişört ne kadar? 200 lira.", "en": "How much is this T-shirt? It's 200 lira."}, {"tr": "Müzikle ilgileniyorum.", "en": "I'm interested in music."}, {"tr": "Arkadaşlarıyla iyi anlaşıyor.", "en": "She gets on well with her friends."}, {"tr": "Katılamıyorum.", "en": "I'm not able to attend."}, {"tr": "Mavi bir tişört giyiyorum.", "en": "I wear a blue T-shirt."}, {"tr": "Okul çantamı taşıyorum.", "en": "I carry my school bag."}, {"tr": "Saat yedide kalkarım.", "en": "I get up at seven o'clock."}, {"tr": "Pazartesi günü İngilizce dersimiz var.", "en": "We have English on Monday."}, {"tr": "O kahve sevmez.", "en": "She doesn't like coffee."}, {"tr": "O her gün okula gider.", "en": "He goes to school every day."}, {"tr": "Masanın üzerinde bir kitap var.", "en": "There is a book on the table."}, {"tr": "Biraz çay ister misin?", "en": "Would you like some tea?"}, {"tr": "Kayseriliyim.", "en": "I'm from Kayseri."}, {"tr": "O benim kız kardeşim.", "en": "She is my sister."}], ["Hi! I'm Emma.", "I'm twenty years old.", "I live in London.", "I work in a shop.", "I like music and I go to the gym on Saturdays.", "My name is Zeynep and I am from Türkiye.", "The weather is very cold today.", "She is wearing a blouse.", "I wear a blue T-shirt.", "I carry my school bag.", "Where are you from? I'm from Kayseri.", "What time is it? It's half past seven.", "I'm wearing a coat because it is cold.", "He doesn't eat meat.", "The bank is between the supermarket and the café.", "I get up at seven o'clock.", "We have English on Monday.", "Would you like some tea?", "Can you help me? Yes, of course.", "I'm interested in music."], [{"id": "emma", "title": "Emma's Life", "text": "Hi! I'm Emma. I'm {{twenty}} years old. I {{live}} in London. I {{work}} in a shop. I {{like}} music and I {{go}} to the gym {{on}} Saturdays.", "hints": {"twenty": "20 sayısı", "live": "yaşamak", "work": "çalışmak", "like": "sevmek", "go": "gitmek", "on": "gün edatı"}}, {"id": "zeynep", "title": "Zeynep and Her School", "text": "Hello! My name {{is}} Zeynep and I {{am}} from Türkiye. They {{are}} my best friends. We {{go}} to the same school. We {{are}} late for the English class, let's hurry up!", "hints": {"is": "to be (tekil)", "am": "to be (I)", "are": "to be (çoğul)", "go": "gitmek"}}, {"id": "family", "title": "My Family & House", "text": "This is my brother. {{His}} name is Kerem. We live in Ankara. {{Our}} house is near the city center. {{There is}} a big supermarket next to our apartment building. My uncle is {{an}} architect in Istanbul.", "hints": {"His": "onun (erkek)", "Our": "bizim", "There is": "vardır (tekil)", "an": "sesli öncesi artikel"}}, {"id": "weather", "title": "Weather & Clothes", "text": "The weather {{is}} very cold today. Put on your {{coat}}! She is wearing a {{blouse}} and a warm {{scarf}}. My {{gloves}} are in my bag. She wants to buy {{an}} umbrella because it is raining.", "hints": {"is": "to be", "coat": "palto", "blouse": "bluz", "scarf": "atkı", "gloves": "eldiven", "an": "artikel"}}, {"id": "town", "title": "A Busy Day in Town", "text": "The meeting starts {{at}} 9 o'clock in the morning. The bank is {{between}} the post office and the pharmacy. Listen! Somebody {{is singing}} a beautiful song. I usually {{have}} breakfast at 8.", "hints": {"at": "saat edatı", "between": "arasında", "is singing": "şarkı söylüyor", "have": "kahvaltı yapmak"}}], [{"tr": "bluz", "en": "blouse"}, {"tr": "palto", "en": "coat"}, {"tr": "atkı", "en": "scarf"}, {"tr": "eldiven", "en": "gloves"}, {"tr": "elbise", "en": "dress"}, {"tr": "takı", "en": "jewellery"}, {"tr": "giymek", "en": "wear"}, {"tr": "taşımak", "en": "carry"}, {"tr": "küçük", "en": "small"}, {"tr": "ucuz", "en": "cheap"}, {"tr": "teyze", "en": "aunt"}, {"tr": "mezuniyet", "en": "graduation"}, {"tr": "fikrini değiştirmek", "en": "change your mind"}, {"tr": "zaman geçirmek", "en": "spend time"}, {"tr": "şaka yapmak", "en": "make jokes"}, {"tr": "denemek (kıyafet)", "en": "try on"}, {"tr": "katılamıyorum", "en": "I'm not able to attend"}, {"tr": "ilgi duymak", "en": "interested in"}, {"tr": "biriyle iyi anlaşmak", "en": "get on well with"}], [{"id": "fc-1", "cat": "clothes", "front": "coat", "tr": "Palto / Kaban", "example": "I'm wearing a coat because it is cold.", "tip": "Soğuk havalarda giyilir."}, {"id": "fc-2", "cat": "clothes", "front": "blouse", "tr": "Bluz", "example": "She is wearing a blouse.", "tip": "Giyim fiili: wear"}, {"id": "fc-3", "cat": "clothes", "front": "scarf", "tr": "Atkı / Eşarp", "example": "Put on your scarf in winter.", "tip": "Boyna sarılan kışlık aksesuar."}, {"id": "fc-4", "cat": "clothes", "front": "gloves", "tr": "Eldiven", "example": "My gloves are warm.", "tip": "Çift olduğu için çoğul (-s) kullanılır."}, {"id": "fc-5", "cat": "clothes", "front": "dress", "tr": "Elbise", "example": "That is a nice dress.", "tip": "Tek parça elbise."}, {"id": "fc-6", "cat": "clothes", "front": "jewellery", "tr": "Takı / Mücevher", "example": "She loves jewellery.", "tip": "Sayılamayan isimdir."}, {"id": "fc-7", "cat": "clothes", "front": "wear vs. carry", "tr": "giymek ↔ taşımak", "example": "I wear a blue T-shirt. / I carry my school bag.", "tip": "Kıyafetler = wear, çanta = carry."}, {"id": "fc-8", "cat": "clothes", "front": "big ↔ small", "tr": "büyük ↔ küçük", "example": "This book is big, not small.", "tip": "Zıt anlamlı sıfatlar."}, {"id": "fc-9", "cat": "clothes", "front": "expensive ↔ cheap", "tr": "pahalı ↔ ucuz", "example": "This book is a bit expensive.", "tip": "Zıt anlamlı sıfatlar."}, {"id": "fc-10", "cat": "phrases", "front": "interested in", "tr": "ilgi duymak", "example": "I'm interested in music.", "tip": "Sabit edatı \"in\"dir."}, {"id": "fc-11", "cat": "phrases", "front": "get on well with", "tr": "biriyle iyi anlaşmak", "example": "She gets on well with her friends.", "tip": "Sabit edatı \"with\"dir."}, {"id": "fc-12", "cat": "phrases", "front": "I'm not able to attend.", "tr": "Katılamıyorum.", "example": "Sorry, I'm not able to attend the meeting.", "tip": "not able to = yapamamak."}, {"id": "fc-13", "cat": "phrases", "front": "change your mind", "tr": "fikrini değiştirmek", "example": "You can change your mind later.", "tip": "mind = fikir / zihin."}, {"id": "fc-14", "cat": "phrases", "front": "spend time", "tr": "zaman geçirmek", "example": "I spend time with my family.", "tip": "spend = harcamak/geçirmek."}, {"id": "fc-15", "cat": "phrases", "front": "make jokes", "tr": "şaka yapmak", "example": "He likes to make jokes.", "tip": "make fiili ile kullanılır."}, {"id": "fc-16", "cat": "phrases", "front": "graduation", "tr": "mezuniyet", "example": "Congratulations on your graduation!", "tip": "Okul bitirme töreni."}, {"id": "fc-17", "cat": "phrases", "front": "try on", "tr": "denemek (kıyafet)", "example": "Can I try on this T-shirt?", "tip": "Alışverişte sık kullanılır."}, {"id": "fc-18", "cat": "phrases", "front": "aunt", "tr": "teyze / hala", "example": "My mother's sister is my aunt.", "tip": "Erkek karşılığı: uncle."}, {"id": "fc-19", "cat": "grammar", "front": "To Be (am / is / are)", "tr": "I → am | He/She/It → is | You/We/They → are", "example": "My name is Zeynep and I am from Türkiye.", "tip": "Olumsuz: isn't / aren't."}, {"id": "fc-20", "cat": "grammar", "front": "Do vs. Does", "tr": "I/You/We/They → do | He/She/It → does", "example": "Do you speak English? / Does your brother play?", "tip": "Soru ve olumsuzda ana fiil yalın!"}, {"id": "fc-21", "cat": "grammar", "front": "in / on / at (Zaman)", "tr": "in = ay/mevsim | on = gün | at = saat", "example": "in October | on Tuesday | at 9 o'clock", "tip": "Küçükten büyüğe: at < on < in."}, {"id": "fc-22", "cat": "grammar", "front": "07:30 (Saat Söyleme)", "tr": "It's half past seven.", "example": "What time is it? It's half past seven.", "tip": "Buçuk saatler = half past + saat."}, {"id": "fc-23", "cat": "grammar", "front": "a vs. an", "tr": "a + sessiz okunuş | an + sesli okunuş", "example": "an apple and a banana / an architect", "tip": "Tekil sayılabilen isimlerden önce."}, {"id": "fc-24", "cat": "grammar", "front": "between ... and ...", "tr": "... ile ... arasında", "example": "The bank is between the post office and the pharmacy.", "tip": "İki yerin ortasını gösterir."}], [{"words": ["My", "name", "is", "Zeynep."], "tr": "Benim adım Zeynep.", "note": "Tekil özne (My name) ile \"is\" kullanılır."}, {"words": ["Do", "you", "speak", "English?"], "tr": "İngilizce konuşuyor musun?", "note": "Geniş zaman sorularında \"you\" ile \"Do\" başa gelir."}, {"words": ["She", "doesn't", "like", "coffee."], "tr": "O kahve sevmez.", "note": "3. tekil şahısta olumsuz yardımcı fiil \"doesn't\" olur."}, {"words": ["He", "goes", "to", "school", "every", "day."], "tr": "O her gün okula gider.", "note": "Geniş zamanda \"He\" ile go → goes."}, {"words": ["There", "is", "a", "book", "on", "the", "table."], "tr": "Masanın üzerinde bir kitap var.", "note": "Tekil isimler için \"There is\" kullanılır."}, {"words": ["I", "get", "up", "at", "seven", "o'clock."], "tr": "Saat yedide kalkarım.", "note": "Tam saatlerden önce \"at\" gelir."}, {"words": ["We", "have", "English", "on", "Monday."], "tr": "Pazartesi günü İngilizce dersimiz var.", "note": "Günlerden önce \"on\" kullanılır."}, {"words": ["She", "is", "wearing", "a", "blouse."], "tr": "O bir bluz giyiyor.", "note": "Şimdiki zamanda am/is/are + V-ing kullanılır."}, {"words": ["Would", "you", "like", "some", "tea?"], "tr": "Biraz çay ister misin?", "note": "İkram sorularında \"some\" kullanılır."}, {"words": ["She", "gets", "on", "well", "with", "her", "friends."], "tr": "O arkadaşlarıyla iyi anlaşır.", "note": "get on well with someone kalıbı."}, {"words": ["I", "live", "in", "London."], "tr": "Londra'da yaşıyorum.", "note": "Şehirlerden önce \"in\" edatı gelir."}, {"words": ["Where", "are", "you", "from?"], "tr": "Nerelisin?", "note": "Memleket sorma kalıbı."}, {"words": ["The", "cat", "is", "sleeping", "under", "the", "table."], "tr": "Kedi masanın altında uyuyor.", "note": "under = altında."}, {"words": ["What", "are", "you", "doing", "right", "now?"], "tr": "Şu anda ne yapıyorsun?", "note": "\"right now\" şimdiki zaman belirtecidir."}, {"words": ["Penguins", "are", "birds,", "but", "they", "can't", "fly."], "tr": "Penguenler kuştur ama uçamazlar.", "note": "Olumsuz yetenek: can't."}, {"words": ["Can", "you", "swim", "well?"], "tr": "İyi yüzebilir misin?", "note": "Yetenek sorularında \"Can\" başa gelir."}], [{"id": "intro", "title": "1. Kendini Tanıt (Emma gibi)", "desc": "Adın, yaşın, yaşadığın şehir, okulun/işin, sevdiğin şeyler ve hafta sonu rutinin hakkında kısa bir paragraf yaz.", "targets": ["name", "old", "live", "like", "music", "on Saturdays"], "sample": "Hi! I'm Ali. I'm nineteen years old. I live in Kayseri. I am a student. I like music and I play football on Saturdays."}, {"id": "clothes", "title": "2. Hava Durumu ve Kıyafetler", "desc": "Bugünkü hava durumunu ve üzerine giydiğin/taşıdığın kıyafetleri anlat.", "targets": ["coat", "blouse", "scarf", "gloves", "wear", "carry", "cold", "umbrella"], "sample": "Today the weather is very cold and it is raining. I wear a coat, a scarf and warm gloves. She is wearing a blouse. I carry my umbrella."}, {"id": "family", "title": "3. Ailem ve Evim", "desc": "Ailen, evin ve çevrendeki yerler hakkında sahiplik ve yer edatları kullanarak yaz.", "targets": ["have got", "has got", "there is", "there are", "my", "our", "between", "under"], "sample": "I have got a big family. My sister has got long hair. There is a supermarket next to our house. The bank is between the post office and the pharmacy."}, {"id": "routine", "title": "4. Günlük Rutinim ve Yeteneklerim", "desc": "Günlük alışkanlıklarını, yapabildiğin ve yapamadığın şeyleri yaz.", "targets": ["usually", "every day", "at", "on", "in", "can", "can't", "spend time"], "sample": "I usually have breakfast at 8 o'clock every day. In the afternoon I spend time with my friends. I can ride a bicycle, but I can't swim well."}], [{"name": "Kıyafet & Sıfatlar", "pairs": [{"l": "coat", "r": "Palto"}, {"l": "scarf", "r": "Atkı"}, {"l": "gloves", "r": "Eldiven"}, {"l": "dress", "r": "Elbise"}, {"l": "jewellery", "r": "Takı"}, {"l": "big ↔ small", "r": "büyük ↔ küçük"}, {"l": "expensive ↔ cheap", "r": "pahalı ↔ ucuz"}, {"l": "blouse", "r": "Bluz"}]}, {"name": "Günlük Kalıplar & Diyaloglar", "pairs": [{"l": "change your mind", "r": "Fikrini değiştirmek"}, {"l": "spend time", "r": "Zaman geçirmek"}, {"l": "make jokes", "r": "Şaka yapmak"}, {"l": "graduation", "r": "Mezuniyet"}, {"l": "try on", "r": "Denemek (kıyafet)"}, {"l": "I'm not able to attend.", "r": "Katılamıyorum."}, {"l": "How much is this T-shirt?", "r": "It's 200 lira."}, {"l": "Can you help me?", "r": "Yes, of course."}]}, {"name": "A1 Dil Bilgisi Çiftleri", "pairs": [{"l": "My name ___ Ayşe.", "r": "is"}, {"l": "They ___ students.", "r": "are"}, {"l": "___ you speak English?", "r": "Do"}, {"l": "I get up ___ seven o'clock.", "r": "at"}, {"l": "We have English ___ Monday.", "r": "on"}, {"l": "My birthday is ___ October.", "r": "in"}, {"l": "I'm interested ___ music.", "r": "in"}, {"l": "07:30", "r": "It's half past seven."}]}], [{"en": "blouse", "tr": "bluz", "cat": "Kıyafet"}, {"en": "coat", "tr": "palto / kaban", "cat": "Kıyafet"}, {"en": "scarf", "tr": "atkı / eşarp", "cat": "Kıyafet"}, {"en": "gloves", "tr": "eldiven", "cat": "Kıyafet"}, {"en": "dress", "tr": "elbise", "cat": "Kıyafet"}, {"en": "jewellery", "tr": "takı / mücevher", "cat": "Kıyafet"}, {"en": "wear", "tr": "giymek", "cat": "Fiil"}, {"en": "carry", "tr": "taşımak", "cat": "Fiil"}, {"en": "big / small", "tr": "büyük / küçük", "cat": "Sıfat"}, {"en": "expensive / cheap", "tr": "pahalı / ucuz", "cat": "Sıfat"}, {"en": "aunt", "tr": "teyze / hala", "cat": "Aile"}, {"en": "have breakfast", "tr": "kahvaltı yapmak", "cat": "Kalıp"}, {"en": "interested in", "tr": "ilgi duymak", "cat": "Kalıp"}, {"en": "get on well with", "tr": "biriyle iyi anlaşmak", "cat": "Kalıp"}, {"en": "I'm not able to attend.", "tr": "Katılamıyorum.", "cat": "Kalıp"}, {"en": "change your mind", "tr": "fikrini değiştirmek", "cat": "Kalıp"}, {"en": "spend time", "tr": "zaman geçirmek", "cat": "Kalıp"}, {"en": "make jokes", "tr": "şaka yapmak", "cat": "Kalıp"}, {"en": "graduation", "tr": "mezuniyet", "cat": "Kelime"}, {"en": "try on", "tr": "denemek (kıyafet)", "cat": "Kalıp"}], "Hi! I'm Emma. I'm twenty years old. I live in London. I work in a shop. I like music and I go to the gym on Saturdays.", "Hello! I'm Clara. I'm twenty-four years old. I live in Manchester. I work in a library. I love reading and I play tennis on Sundays.", [{"id": "mcq-1", "title": "1. Temel Dil Bilgisi (1-15)", "tab": "mcq", "filter": "mcq-1", "total": 15, "type": "mcq"}, {"id": "mcq-2", "title": "2. Kelime Bilgisi ve Kıyafetler (16-25)", "tab": "mcq", "filter": "mcq-2", "total": 10, "type": "mcq"}, {"id": "mcq-3", "title": "3. Günlük Konuşma ve Kalıplar (26-40)", "tab": "mcq", "filter": "mcq-3", "total": 15, "type": "mcq"}, {"id": "mcq-4", "title": "4. Okuduğunu Anlama & Tekrar (41-50)", "tab": "mcq", "filter": "mcq-4", "total": 10, "type": "mcq"}, {"id": "fill-1", "title": "1. To Be Fiili (am / is / are)", "tab": "fill", "filter": "fill-1", "total": 8, "type": "fill"}, {"id": "fill-2", "title": "2. Zamirler & İyelik Sıfatları", "tab": "fill", "filter": "fill-2", "total": 7, "type": "fill"}, {"id": "fill-3", "title": "3. Artikeller & İşaret Sıfatları", "tab": "fill", "filter": "fill-3", "total": 7, "type": "fill"}, {"id": "fill-4", "title": "4. Have Got & There is/are", "tab": "fill", "filter": "fill-4", "total": 7, "type": "fill"}, {"id": "fill-5", "title": "5. Geniş Zaman (Simple Present)", "tab": "fill", "filter": "fill-5", "total": 8, "type": "fill"}, {"id": "fill-6", "title": "6. Zaman ve Yer Edatları", "tab": "fill", "filter": "fill-6", "total": 6, "type": "fill"}, {"id": "fill-7", "title": "7. Şimdiki Zaman & Can/Can't", "tab": "fill", "filter": "fill-7", "total": 7, "type": "fill"}]]
 const $=x=>document.querySelector(x),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -48,38 +213,70 @@ const alt=[
 ['A book is on the table','There is one book on the table'],
 ['Would you like tea','Do you want some tea','Do you want tea','Would you like a cup of tea'],
 ['I come from Kayseri'],["She's my sister","She is my younger sister","She is my little sister"]]
-function norm(x){return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’‘`´]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]+/g,' ').trim().replace(/\bt shirt\b/g,'tshirt').replace(/\btwenty four\b/g,'24').replace(/\bcan not\b/g,'cannot').replace(/\bo clock\b/g,'oclock').split(' ').map(w=>({im:'i am',hes:'he is',shes:'she is',theres:'there is',whats:'what is',isnt:'is not',arent:'are not',doesnt:'does not',dont:'do not',cant:'cannot',havent:'have not',hasnt:'has not',turkiye:'turkey',jewelry:'jewellery',seven:'7',twenty:'20',two:'2',myself:'myself',names:'name is'}[w]||w)).join(' ')}
+const smallNumbers='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ')
+const tensNumbers={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90}
+const contractions={"i'm":"i am","you're":"you are","we're":"we are","they're":"they are","he's":"he is","she's":"she is","it's":"it is","there's":"there is","what's":"what is","who's":"who is","where's":"where is","name's":"name is","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","doesn't":"does not","don't":"do not","can't":"cannot","couldn't":"could not","won't":"will not","wouldn't":"would not","haven't":"have not","hasn't":"has not","didn't":"did not","i've":"i have","we've":"we have","you've":"you have","they've":"they have","i'll":"i will","you'll":"you will","we'll":"we will","they'll":"they will","he'll":"he will","she'll":"she will","i'd":"i would","you'd":"you would","let's":"let us","that's":"that is","how's":"how is","here's":"here is","o'clock":"oclock"}
+const omitted={im:"i am",youre:"you are",were:"were",theyre:"they are",hes:"he is",shes:"she is",thats:"that is",theres:"there is",whats:"what is",isnt:"is not",arent:"are not",doesnt:"does not",dont:"do not",cant:"cannot",havent:"have not",hasnt:"has not",ive:"i have",youve:"you have",weve:"we have",theyve:"they have",turkiye:"turkey",jewelry:"jewellery"}
+function norm(x){
+ let t=String(x??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[’‘`´]/g,"'")
+ t=t.replace(/\b[a-z]+'[a-z]+\b/g,w=>contractions[w]||w.replaceAll("'","")).replace(/'/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\bt shirt\b/g,'tshirt').replace(/\bcan not\b/g,'cannot').replace(/\bo clock\b/g,'oclock')
+ t=t.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety) (one|two|three|four|five|six|seven|eight|nine)\b/g,(_,a,b)=>String(tensNumbers[a]+smallNumbers.indexOf(b)))
+ return t.split(' ').map(w=>Object.hasOwn(omitted,w)?omitted[w]:smallNumbers.includes(w)?String(smallNumbers.indexOf(w)):Object.hasOwn(tensNumbers,w)?String(tensNumbers[w]):w).join(' ')
+}
+const protectedWords=new Set(('a an i am is are was were be been do does did have has had can cannot could will would not no yes and or but he she it his her its you your our their they we me us them him this that these those my mine yours ours theirs on in at to of by for from with without up down as if so than then man men woman women bad bed bag beg pan pen went want bat bet cat car cap cup cut cot hot hat hit sit set sat bit bet bat pet pot pat put fit fat feet foot food good mood wood book look cook took hook back bank bark bare bear beer hear here there where wear were hair fair fear dear near year ear tear coat cost cold gold old hold card care cart hard heart word work walk wake weak week way day may say pay play pray plain plane plan pain read red road ride rode rain train gain main mean lean clean green seen soon moon noon room home hope hole time tame team town down own now new knew know snow show slow glow low crow row bow cow how who why what when which white while write right light night might tight fight sight sing song sang sign ring rang rung run sun fun bun gun fan thin tin ten teen tan pin pink pick sick kick lick tick tack lock luck duck dark park part past fast last lost list fist west best rest test desk disk risk milk silk bulk bill ball bell well wall tall tail mail male sale sail same name game came case chase close chose nice rice mice dice ice price prize size rise wise wine fine line nine kind mind find wind bind blind live life like love leave leaf left lift give gift five drive dive dry try cry fly blue black blank break bread broad brown crown drown grown shown frown frock rock clock block shirt short skirt shorts shoe shoes shop stop ship slip step steep sleep sheep deep keep peep sweep sweet sweat meat meet met mate seat eat beat heat neat head lead dead deaf deal real reel feel fell fill full fall pull pool poor door floor four door good goat get got go goes gone going doing going comes come some more most must much such lunch bunch touch teach reach beach peach each rich which wish fish dish with width high sigh thigh tough though through thought taught fought bought brought wrong strong long along alone stone store story sorry very every ever never over open oven even seven eight six sex fix mix miss kiss pass mass mess less loss glass class grass cheese choose chose chose choose easy east yeast least great greet grow grew throw threw three free tree true blue clue glue value water waiter later letter latter better bitter butter bottle battle little title middle middle model modal metal medal apple apply happy happen happen people person pupil purple couple uncle aunt cousin nurse horse house mouse mouth month north south east west left right straight around'.split(' ')))
 function near(a,b){
  if(a===b)return true
- if(!a||!b||/\d/.test(a+b)||Math.abs(a.length-b.length)>1)return false
- if(['can','cannot','not'].includes(a)||['can','cannot','not'].includes(b))return false
- if(a.length===b.length&&[...b].filter((c,i)=>a[i]!==c).length===1&&a.replaceAll("a","e")===b.replaceAll("a","e"))return true
- if(['name','same','bank','back','book','look','read','road','can','cannot','not','does','do','his','her','our','she','its','the','are','has','have','their','there','this','these','those','your','you','they','goes','go','wear','where','were','work','word','live','like','love','cold','coat','cost','play','sing','tea','ten','get','got','help','read','red','blue','black','eat','cat','car','book','cook','week','day','fly'].includes(a))return false
- if(b.length<4||a.length<3||a+'s'===b||b+'s'===a||a+'es'===b||b+'es'===a)return false
+ if(!a||!b||/\d/.test(a+b)||Math.abs(a.length-b.length)>1||protectedWords.has(a))return false
+ if(['can','cannot','not','no'].includes(b))return false
+ if(a+'s'===b||b+'s'===a||a+'es'===b||b+'es'===a)return false
+ if(a.length===b.length&&[...b].filter((c,i)=>a[i]!==c).length===1&&a.replaceAll("a","e")===b.replaceAll("a","e"))return b.length>=2
+ if(b.length<4||a.length<3)return false
  let i=0;while(a[i]===b[i])i++
  return a.length===b.length?(a.slice(i+1)===b.slice(i+1)||a[i]===b[i+1]&&b[i]===a[i+1]&&a.slice(i+2)===b.slice(i+2)):a.length>b.length?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1)
 }
 function test(v,options){
- let u=norm(v).split(' '),best=null
+ let normalized=norm(v);if(!normalized)return {ok:false,fix:[]};let u=normalized.split(' '),best=null
  for(let o of options){
  let w=norm(o).split(' ');if(w.length!==u.length)continue
- if(w.every((x,i)=>near(u[i],x))){let fix=w.filter((x,i)=>x!==u[i]);if(!fix.length)return {ok:true,fix:[]};best={ok:true,fix}}
+ if(w.every((x,i)=>near(u[i],x))){let fix=w.filter((x,i)=>x!==u[i]);if(!fix.length)return {ok:true,fix:[]};if(!best||fix.length<best.fix.length)best={ok:true,fix}}
  }
  return best||{ok:false,fix:[]}
 }
 function listen(t,label='Dinle'){return `<button type="button" class="soft listen" onclick="say(${sounds.push(t)-1})"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg>${label}</button>`}
 function say(n){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(sounds[n]);u.lang='en-GB';u.rate=+s.rate;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))notify('Ses çalınamadı. İngilizce ses paketini kontrol et.')};speechSynthesis.speak(u)}catch{notify('Bu tarayıcı seslendirmeyi desteklemiyor.')}}
 const shuffle=a=>{a=[...a];for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
-const pos=()=>s.i[s.m]||0,id=()=>s.m+'-'+pos(),list=()=>[...new Set([...Object.keys(s.a).filter(k=>!s.a[k].ok||(s.a[k].due&&s.a[k].due<=Date.now())),...Object.keys(s.star)])]
-function go(m,i){if(m===21)guided=false;selected=[];orderList=[];window.speechSynthesis?.cancel();s.m=m;if(i!=null)s.i[m]=i;seq=[];done=[];left=-1;flipped=false;pool=[];save();render();window.scrollTo(0,0)}
+const pos=()=>s.i[s.m]||0,id=()=>s.m+'-'+pos(),list=()=>[...new Set([...Object.keys(s.a).filter(k=>reviewIds.has(k)&&(!s.a[k].ok||(s.a[k].due&&s.a[k].due<=Date.now()))),...Object.keys(s.star).filter(k=>reviewIds.has(k)&&s.star[k])])]
+function hideResult(k=id()){if(s.a[k])s.a[k].hidden=true}
+function recordResult(data){
+ let k=id(),prev=s.a[k],now=Date.now(),ok=!!data.ok
+ let due=ok?(prev?.due>now?prev.due:prev&&!prev.ok?now+86400000:0):0
+ if(guided&&s.round?.keys[s.round.at]===k&&!s.round.tried){s.round.tried=true;if(ok)s.round.first++}
+ s.a[k]={...data,ok,tries:(prev?.tries||0)+1,miss:!!(prev?.miss||!ok),due}
+ save()
+}
+function validSelection(v,n){return Array.isArray(v)?[...new Set(v.filter(j=>Number.isInteger(j)&&j>=0&&j<n))]:[]}
+function go(m,i){
+ if(!Number.isInteger(m)||m<0||m>=names.length)return
+ let n=m===14?D[0].length:Array.isArray(D[m])?D[m].length:1
+ if(i!=null&&(!Number.isInteger(i)||i<0||i>=n))return
+ activeClue=null
+ if(m===21||!guided||s.round?.keys[s.round.at]!==m+'-'+(i??s.i[m]??0))guided=false
+ selected=[];orderList=[];window.speechSynthesis?.cancel();s.m=m;if(i!=null)s.i[m]=i
+ let q=D[m]?.[pos()],v=s.draft[id()]
+ seq=m===9?validSelection(v,q.words.length):[]
+ if([16,17,20].includes(m))selected=validSelection(v,(q.x||q.p).length).slice(0,({16:4,17:3,20:1})[m])
+ done=[];left=-1;flipped=false;pool=[];save();render();window.scrollTo(0,0)
+}
+function changeSequence(j,remove=false){if(remove)seq.splice(j,1);else if(!seq.includes(j))seq.push(j);s.draft[id()]=[...seq];hideResult();save();render()}
+
 function star(){let k=id();if(s.star[k])delete s.star[k];else s.star[k]=1;save();render()}
 function render(){
- let m=s.m,i=pos(),a=D[m],q=a?.[i],r=s.a[id()],n=m===14?50:a?.length,all=Object.keys(s.a).filter(k=>!k.startsWith("8-")).map(k=>s.a[k]),good=all.filter(x=>x.ok).length
+ let m=s.m,i=pos(),a=D[m],q=a?.[i],r=s.a[id()]?.hidden?null:s.a[id()],n=m===14?D[0].length:a?.length
  sounds=[]
 
 
  let h=m===21?'':'<div class="between"><button class="back" onclick="go(21)">← Ana sayfa</button><b>'+names[m]+'</b></div>' 
- if(m===21)h+=home();else if(m>=15)h+=workshop(m,i,q,r);else if(m<12){
+ if(m===21)h+=home();else if(m===22||m===23)h+=renderWordGame(m,i,q,r);else if(m>=15)h+=workshop(m,i,q,r);else if(m<12){
  let topic=topics.find(t=>t.id===q.section)?.title.replace(/^\d+\. /,'').replace(/ \(\d+-\d+\)$/,'')||q.category||q.title||q.name||names[m]
  h+=`<section class="card"><div class="between"><span class="tag">${topic.toLocaleUpperCase('tr')} &nbsp; ${i+1} / ${n}</span><div class="row">${m===4?listen(q.en,'İngilizcesini dinle'):m===2?listen(q.statement):''}${m<10?`<button onclick="star()" aria-label="Tekrar listesine ekle veya çıkar">${s.star[id()]?'★':'☆'}</button>`:''}</div></div><div class="bar"><i style="width:${(i+1)/n*100}%"></i></div>`+(directions[m]?'<p class="guide">'+directions[m]+'</p>':'')
  if(m===0&&i>=40&&i<45||m===2&&[0,1,2,3,9].includes(i)||m===3&&[0,1,5].includes(i)){let t=D[m===0?13:14];h+='<div class="box">'+t+' '+listen(t)+'</div>'}
@@ -87,7 +284,7 @@ function render(){
  else if(m===8)h+=`<div class="center"><h2>${flipped?q.tr:q.front}</h2>${flipped?'<p>'+q.example+'</p><p class="minor">'+q.tip+'</p>':''}${listen(q.front)} <button onclick="flipped=!flipped;render()">Kartı çevir</button> <button onclick="markCard(false)">Tekrar et</button> <button class="primary" onclick="markCard(true)">Biliyorum</button></div>`
  else if(m===9){
  if(!pool.length)pool=shuffle(q.words.map((_,j)=>j))
- h+='<h2>'+q.tr+'</h2><div class="box row">'+(seq.map((j,b)=>`<button onclick="seq.splice(${b},1);render()">${q.words[j]}</button>`).join('')||'Kelimelere sırayla dokun.')+'</div><div class="row actions">'+pool.filter(j=>!seq.includes(j)).map(j=>`<button class="soft" onclick="seq.push(${j});render()">${q.words[j]}</button>`).join('')+'</div><button class="primary actions" onclick="order()">Kontrol et</button>'+(r?feedback(r,q.words.join(' '),q.note):'')
+ h+='<h2>'+q.tr+'</h2><div class="box row">'+(seq.map((j,b)=>`<button onclick="changeSequence(${b},true)">${q.words[j]}</button>`).join('')||'Kelimelere sırayla dokun.')+'</div><div class="row actions">'+pool.filter(j=>!seq.includes(j)).map(j=>`<button class="soft" onclick="changeSequence(${j})">${q.words[j]}</button>`).join('')+'</div><button class="primary actions" onclick="order()">Kontrol et</button>'+(r?feedback(r,q.words.join(' '),q.note):'')
  }else if(m===10)h+=`<h2>${q.desc}</h2><p>${q.targets.join(' · ')}</p><textarea rows="6" placeholder="İngilizce yaz…" oninput="s.draft[id()]=this.value;save();$('#words').textContent=this.value.trim().split(/\\s+/).filter(Boolean).length">${esc(s.draft[id()])}</textarea><small><span id="words">${(s.draft[id()]||'').split(/\s+/).filter(Boolean).length}</span> kelime · Taslak otomatik kaydedilir.</small><details><summary>Örnek metin</summary>${q.sample} ${listen(q.sample)}</details>`
  else h+=matching(q)
  h+=`<div class="between actions"><button ${i?'':'disabled'} onclick="go(${m},${i-1})">← Önceki</button><small>${i+1} / ${n}</small><button class="${r?.ok?'primary':'soft'}" onclick="go(${m},${(i+1)%n})">${i===n-1?'Başa dön':'Sonraki'} →</button></div></section>`
@@ -103,7 +300,7 @@ function fields(m,q){
  if(m===4){t=q.tr;opts=[[q.en,...alt[pos()]]]}
  if(m===5)opts=[[q,q.replace(/it is/gi,"it’s"),q.replace("It's","It is")]]
  if(m===6){t=q.text.replace(/{{(.*?)}}/g,(_,w)=>'{{'+(opts.push([w])-1)+'}}');hint=opts.map(([w])=>q.hints[w]||w[0]+'…').join(' · ')}
- if(m===7){t=q.tr;opts=[[q.en,...(q.en==="I'm not able to attend"?alt[9]:[])]]}
+ if(m===7){t=q.tr;opts=[[q.en,...(wordAlternatives[pos()]||[]),...(q.en==="I'm not able to attend"?alt[9]:[])]]}
  ans=[1,3,6].includes(m)?t.replace(/{{(\d+)}}/g,(_,j)=>opts[j][0]).replace(/\s*\([^)]*\)/g,''):opts[0]?.[0]
  return {opts,t,ans,hint:hint||ans?.split(' ').map(w=>w[0]+'…').join(' ')}
 }
@@ -114,31 +311,32 @@ function question(m,q,r){
  }
  let {opts,t,ans,hint}=fields(m,q),v=s.draft[id()]||r?.v||[]
  let input=(j,cls='blank')=>`<input class="${cls}" aria-label="Cevap ${+j+1}" maxlength="240" autocomplete="off" spellcheck="false" value="${esc(v[j])}" placeholder="${cls==='full'?'İngilizce cevabını yaz…':'…'}" oninput="draft()">`
- return `<form onsubmit="event.preventDefault();check()"><h2>${m===5?listen(q,'Cümleyi dinle'):t.replace(/{{(\d+)}}/g,(_,j)=>input(j))}</h2>${[4,5,7].includes(m)?input(0,'full'):''}<div class="row actions"><button class="primary">Kontrol et</button><button type="button" class="soft" onclick="$('#hint').hidden=!$('#hint').hidden">İpucu</button>${m===3?'<label><input type="checkbox" onchange="s.auto=this.checked;save()" '+(s.auto?'checked':'')+'> Doğruysa dinle</label>':''}</div><p hidden id="hint" class="box">${hint}</p></form><div id="result" aria-live="polite">${r?feedback(r,ans,q.exp||q.explanation):''}</div>`
+ return `<form onsubmit="event.preventDefault();check()"><h2>${m===5?listen(q,'Cümleyi dinle'):t.replace(/{{(\d+)}}/g,(_,j)=>input(j)+(m===6&&q.hints[opts[j][0]]?' <small class="minor">('+esc(q.hints[opts[j][0]])+')</small>':''))}</h2>${[4,5,7].includes(m)?input(0,'full'):''}<div class="row actions"><button class="primary">Kontrol et</button><button type="button" class="soft" onclick="$('#hint').hidden=!$('#hint').hidden">İpucu</button>${m===3?'<label><input type="checkbox" onchange="s.auto=this.checked;save()" '+(s.auto?'checked':'')+'> Doğruysa dinle</label>':''}</div><p hidden id="hint" class="box">${hint}</p></form><div id="result" aria-live="polite">${r?feedback(r,ans,q.exp||q.explanation):''}</div>`
 }
-function draft(){s.draft[id()]=Array.from(document.querySelectorAll('form input:not([type=checkbox])'),x=>x.value);$('#result').innerHTML='';save()}
+function draft(){s.draft[id()]=Array.from(document.querySelectorAll('form input:not([type=checkbox])'),x=>x.value);hideResult();$('#result').innerHTML='';save()}
 function feedback(r,ans,exp='',audio=ans){return `<div class="box" role="status"><b class="${r.ok?'ok':'bad'}">${r.ok?'✓ Doğru':'Tekrar dene'}</b>${r.fix?.length?'Yazım önerisi: '+r.fix.join(', ')+'<br>':''}${s.m===4?'Örnek çeviri':'Cevap'}: ${ans} ${listen(audio)}<div class="minor">${exp||''}</div></div>`}
-function check(){draft();let v=s.draft[id()],{opts,ans}=fields(s.m,D[s.m][pos()]);if(v.some(x=>!x.trim()))return notify('Önce tüm boşlukları doldur.');let z=opts.map((o,j)=>test(v[j],o));s.a[id()]={ok:z.every(x=>x.ok),v,fix:z.flatMap(x=>x.fix)};save();render();if(s.m===3&&s.auto&&s.a[id()].ok)say(sounds.push(ans)-1)}
-function pick(v){let q=D[s.m][pos()];s.a[id()]={v,ok:v===String(q.correct??q.answer)};save();render()}
-function markCard(ok){s.a[id()]={ok};go(8,(pos()+1)%D[8].length)}
-function order(){let w=D[9][pos()].words;s.a[id()]={ok:seq.map(j=>w[j]).join(' ')===w.join(' ')};save();render()}
+function check(){draft();let v=s.draft[id()],{opts,ans}=fields(s.m,D[s.m][pos()]);if(v.length!==opts.length||v.some(x=>!norm(x)))return notify('Önce tüm boşlukları doldur.');let z=opts.map((o,j)=>test(v[j],o));recordResult({ok:z.every(x=>x.ok),v,fix:z.flatMap(x=>x.fix)});render();if(s.m===3&&s.auto&&s.a[id()].ok)say(sounds.push(ans)-1)}
+function pick(v){let q=D[s.m][pos()];recordResult({v,ok:v===String(q.correct??q.answer)});render()}
+function markCard(ok){recordResult({ok});go(8,(pos()+1)%D[8].length)}
+function order(){let w=D[9][pos()].words;if(seq.length!==w.length)return notify('Önce bütün kelimeleri sırala.');recordResult({ok:seq.map(j=>w[j]).join(' ')===w.join(' ')});render()}
 function matching(q){
  if(!pool.length){pool=shuffle(q.pairs.map((_,j)=>j));right=shuffle(pool)}
  let b=(j,l)=>`<button ${done.includes(j)?'disabled class="ok"':l&&left===j?'class="soft current"':''} onclick="${l?'left='+j+';render()':'match('+j+')'}">${q.pairs[j][l?'l':'r']}</button>`
  return '<p>Önce soldan, sonra sağdan eşini seç. &nbsp; '+done.length+' / '+pool.length+'</p><div class="pairs">'+pool.map((j,k)=>b(j,true)+b(right[k],false)).join('')+'</div><button class="actions" onclick="go(11,pos())">Karıştır</button>'
 }
 function match(j){let a=D[11][pos()].pairs;if(left<0)return notify('Önce soldan seç.');if(a[left].r!==a[j].r)return notify('Bir kez daha dene.');let k=right.indexOf(j),b=right.indexOf(left);[right[k],right[b]]=[right[b],right[k]];done.push(left);left=-1;render();if(done.length===a.length)notify('Tüm çiftleri buldun!')}
-function review(){return '<h3>Yanlışlarım, yıldızlarım ve zamanı gelen tekrarlar</h3>'+(list().map(k=>{let [m,i]=k.split('-').map(Number),q=D[m][i];return `<button class="choice" onclick="${m>=15?'retry':'go'}(${m},${i})">${s.star[k]?'★ ':''}${names[m]} · ${i+1}<br><small>${esc((q.tr||q.statement||q.text||q.template||q.sentence||q.front||'Dinle ve yaz').replace(/{{.*?}}/g,'___'))}</small></button>`}).join('')||'Henüz tekrar edilecek soru yok. Yıldızla işaretlediğin sorular burada görünür.')}
+function review(){return '<h3>Yanlışlarım, yıldızlarım ve zamanı gelen tekrarlar</h3>'+(list().map(k=>{let [m,i]=k.split('-').map(Number),q=D[m][i];return `<button class="choice" onclick="retry(${m},${i})">${s.star[k]?'★ ':''}${names[m]} · ${i+1}<br><small>${esc((q.clue||q.tr||q.statement||q.text||q.template||q.sentence||q.front||q.title||'Dinle ve yaz').replace(/{{.*?}}/g,'___'))}</small></button>`}).join('')||'Henüz tekrar edilecek soru yok. Yıldızla işaretlediğin sorular burada görünür.')}
 function notes(){return `<h3>To be</h3><p>I → am · He / She / It → is · You / We / They → are</p><h3>Zaman ve yer edatları</h3><p>in October, in summer, in London · on Monday · at seven o’clock<br>under → altında · between → arasında</p><h3>Soru kelimeleri ve saatler</h3><p>Who → Kim? · When → Ne zaman? · Where → Nerede? · How → Nasıl? · How many → Kaç tane? · How much → Ne kadar?</p><p>07:30 → It’s half past seven.</p><h3>Sözlük</h3><input type="search" class="full" placeholder="Kelime veya anlam ara…" oninput="document.querySelectorAll('.term').forEach(e=>e.hidden=!norm(e.innerText||e.textContent).includes(norm(this.value)))">${D[12].map(x=>'<div class="term"><div class="between box"><span><strong>'+x.en+'</strong> · '+x.tr+'</span>'+listen(x.en)+'</div></div>').join('')}`}
 function start(){s.exam={end:Date.now()+3000000,v:{}};go(14,0)}
-function finish(){s.exam.done=true;save();render()}
+function finish(){if(!s.exam||s.exam.done)return;s.exam.done=true;save();if(s.m===14)render()}
+function examPick(i,k){let e=s.exam;if(!e||e.done)return;if(Date.now()>=e.end)return finish();if(!D[0][i]||!Object.hasOwn(D[0][i].options,k))return;e.v[i]=k;save();render()}
 function clock(){let t=Math.max(0,Math.ceil((s.exam.end-Date.now())/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 setInterval(()=>{if(s.exam&&!s.exam.done){if(Date.now()>=s.exam.end)finish();else if($('#clock'))$('#clock').textContent=clock()}},500)
 function exam(){
  let e=s.exam,i=pos(),q=D[0][i]
  if(!e)return '<h2>50 soru · 50 dakika</h2><p>Her doğru 2 puan. Süre dolduğunda sınav otomatik biter. Başka bir bölüme geçsen de süre devam eder.</p><button class="primary" onclick="start()">Sınavı başlat</button>'
  let score=D[0].filter((x,j)=>x.correct===e.v[j]).length*2
- return (e.done?'<h2>Puanın '+score+' / 100</h2><button onclick="start()">Yeni sınav</button>':'<div class="between"><span id="clock">'+clock()+'</span><button onclick="if(confirm(\'Sınavı bitirmek istiyor musun?\'))finish()">Sınavı bitir</button></div>')+'<p>'+Object.keys(e.v).length+' / 50 yanıtlandı</p>'+(i>=40&&i<45?D[13]:'')+'<h2>'+(i+1)+'. '+q.text+'</h2>'+Object.entries(q.options).map(([k,v])=>`<button class="choice ${e.done&&q.correct===k?'ok':e.v[i]===k?e.done?'bad':'soft':''}" ${e.done?'disabled':''} onclick="s.exam.v[${i}]='${k}';save();render()">${k} · ${v}</button>`).join('')+(e.done?q.exp:'')+`<div class="between actions"><button onclick="go(14,${i-1})" ${!i?'disabled':''}>← Önceki</button><button class="primary" onclick="go(14,${i+1})" ${i===49?'disabled':''}>Sonraki →</button></div>`+map(D[0],j=>e.done?{ok:e.v[j]===D[0][j].correct}:e.v[j]?{ok:true}:null,i)
+ return (e.done?'<h2>Puanın '+score+' / 100</h2><button onclick="start()">Yeni sınav</button>':'<div class="between"><span id="clock">'+clock()+'</span><button onclick="if(confirm(\'Sınavı bitirmek istiyor musun?\'))finish()">Sınavı bitir</button></div>')+'<p>'+Object.keys(e.v).length+' / 50 yanıtlandı</p>'+(i>=40&&i<45?D[13]:'')+'<h2>'+(i+1)+'. '+q.text+'</h2>'+Object.entries(q.options).map(([k,v])=>`<button class="choice ${e.done&&q.correct===k?'ok':e.v[i]===k?e.done?'bad':'soft':''}" ${e.done?'disabled':''} onclick="examPick(${i},'${k}')">${k} · ${v}</button>`).join('')+(e.done?q.exp:'')+`<div class="between actions"><button onclick="go(14,${i-1})" ${!i?'disabled':''}>← Önceki</button><button class="primary" onclick="go(14,${i+1})" ${i===49?'disabled':''}>Sonraki →</button></div>`+map(D[0],j=>e.done?{ok:e.v[j]===D[0][j].correct}:e.v[j]?{ok:true}:null,i)
 }
 names.push('Hatayı onar','Diyalog kur','Kelime avı','Saati oku','Alışveriş','Şehirde yön bul')
 groups[15]='UYGULAMA ATÖLYESİ'
@@ -224,18 +422,33 @@ bag|8|çanta
 const baskets=[[0,2],[1,3,2],[4,5,5],[7,6],[2,2,3,3],[0,0,0,1],[4,4,6,5],[1,1,2],[7,5,5,6],[0,3,3,2,2],[1,2],[0,0,3],[7,4],[6,6,5],[2,3,3,3],[0,1,1],[4,5,6,6],[1,3,2,2],[7,4,5,5],[2,0,0,3,3]]
 const places=['bank','park','school','cafe','hotel','museum','shop','library','station']
 const paths=[[0,1],[4,3],[8,5],[1,4],[6,8],[3,1],[2,4],[7,3],[0,5],[8,1],[7,8],[2,1],[4,1],[3,6],[5,3],[6,4],[5,7],[8,4],[3,8],[6,1]]
+const routeDirections=[{en:'north',tr:'Kuzey',arrow:'↑'},{en:'east',tr:'Doğu',arrow:'→'},{en:'south',tr:'Güney',arrow:'↓'},{en:'west',tr:'Batı',arrow:'←'}]
 function make(m,i){
  if(m===15){let [t,w,a,exp]=repairs[i];return {text:t,ans:t.split(' ').map(x=>x===w?a:x===w+'.'?a+'.':x).join(' '),exp,hint:'Bu kelimeyi incele → '+w,word:a}}
  if(m===16){let [text,...x]=talks[i],exp=x.pop();return {text,x,exp,ans:x.join(' '),hint:'İlk replik → '+x[0]}}
  if(m===17){let [text,a,b,exp]=hunts[i];return {text,x:(a+' '+b).split(' '),ans:a.split(' ').join(', '),exp,hint:'Bir örnek → '+a.split(' ')[0]}}
  if(m===18){let [h,v]=clocks[i],z=v>30?60-v:v,hh=num[v>30?h%12+1:h],part=z===15?'quarter':z===30?'half':z===25?'twenty five':num[z],a=v?part+(v>30?' to ':' past ')+hh:hh+" o'clock",digital=num[h]+(v?' '+({5:'oh five',25:'twenty five',30:'thirty',40:'forty',45:'forty five',50:'fifty',55:'fifty five'}[v]||num[v]):'')
- return {text:'What time is it?',ans:"It's "+a+'.',opts:[a,digital,...(z===15?['a '+a]:[]),...(z===5?['five minutes '+a.slice(5)]:[])].flatMap(t=>[t,'it is '+t,"it's "+t]),exp:h+':'+String(v).padStart(2,'0')+' · '+(v===0?'Tam saatlerde o’clock kullanılır.':v>30?'Bir sonraki saate '+z+' dakika var. To ile sonraki saati söyle.':v===30?'Half past, saati otuz dakika geçtiğini anlatır.':'Saat '+h+'’i '+v+' dakika geçiyor. Past ile mevcut saati söyle.'),hint:'Uzun ibre dakikayı gösterir. Her aralık 5 dakikadır.'}}
+ return {text:'What time is it?',ans:"It's "+a+'.',opts:[a,digital,h+':'+String(v).padStart(2,'0'),...(v===0?[hh+' o clock',hh]:[]),...(z===15?['a '+a,'15 minutes '+a.slice(8)]:[]),...(z===5?['five minutes '+a.slice(5),num[h]+' five']:[]),...(z===30?['thirty minutes past '+hh]:[])].flatMap(t=>[t,'it is '+t,"it's "+t]),exp:h+':'+String(v).padStart(2,'0')+' · '+(v===0?'Tam saatlerde o’clock kullanılır.':v>30?'Bir sonraki saate '+z+' dakika var. To ile sonraki saati söyle.':v===30?'Half past, saati otuz dakika geçtiğini anlatır.':'Saat '+h+'’i '+v+' dakika geçiyor. Past ile mevcut saati söyle.'),hint:'Uzun ibre dakikayı gösterir. Her aralık 5 dakikadır.'}}
  if(m===19){let x=baskets[i],items=[...new Set(x)].map(k=>{let n=x.filter(j=>j===k).length;return num[n]+' '+products[k][0]+(n>1?(k===1?'es':'s'):'')}),sum=x.reduce((t,j)=>t+ +products[j][1],0),change=i>=10,a=change?20-sum:sum
  return {text:'Can I have '+items.join(' and ')+', please? '+(change?'Here is £20. How much change do I get?':'How much is that?'),ans:num[a]+' pounds',opts:[num[a],num[a]+' pounds',String(a),a+' pounds'],exp:x.map(k=>'£'+products[k][1]).join(' + ')+' = £'+sum+(change?' · Para üstü → £20 − £'+sum+' = £'+a:''),hint:items.map((v,j)=>v+' → '+products[[...new Set(x)][j]][2]).join(' · ')+(change?' · Change para üstü demektir.':'')}}
- let [a,b]=paths[i],dx=b%3-a%3,dy=Math.floor(b/3)-Math.floor(a/3),p=places.map((_,j)=>places[(j+i*2)%9]),route=[]
- if(dx)route.push((dx>0?'right':'left')+(Math.abs(dx)>1?' twice':''))
- if(dy)route.push((dy>0?'down':'up')+(Math.abs(dy)>1?' twice':''))
- return {text:'Start at the '+p[a]+'. Go '+route.join(', then go ')+'. Where are you?',p,a,b,ans:p[b],exp:[p[a],...(dx&&dy?[p[a+dx]]:[]),p[b]].join(' → '),hint:'Right sağ, left sol, up yukarı, down aşağı. Twice iki adım demektir.'}
+ let [a,b]=paths[i],dx=b%3-a%3,dy=Math.floor(b/3)-Math.floor(a/3),p=places.map((_,j)=>places[(j+i*2)%9])
+ const legs=[]
+ if(dx)legs.push({dir:dx>0?1:3,blocks:Math.abs(dx)})
+ if(dy)legs.push({dir:dy>0?2:0,blocks:Math.abs(dy)})
+ const facing=(legs[0].dir+[0,3,1][i%3])%4
+ let heading=facing,pos=a,route=[],trace=[p[a]],explanation=[]
+ for(const leg of legs){
+  const turn=(leg.dir-heading+4)%4
+  if(turn===1){route.push('Turn right.');explanation.push('Sağa dön.')}
+  if(turn===3){route.push('Turn left.');explanation.push('Sola dön.')}
+  if(turn===2){route.push('Turn around.');explanation.push('Geriye dön.')}
+  heading=leg.dir
+  route.push('Go straight for '+(leg.blocks===1?'one block.':'two blocks.'))
+  explanation.push(leg.blocks+' kare ilerle.')
+  const step=[-3,1,3,-1][heading]
+  for(let k=0;k<leg.blocks;k++){pos+=step;trace.push(p[pos])}
+ }
+ return {text:'Start at the '+p[a]+'. You are facing '+routeDirections[facing].en+'. '+route.join(' ')+' Where are you?',p,a,b,facing,ans:p[b],exp:'Başlangıç yönü: '+routeDirections[facing].tr+'. '+explanation.join(' ')+' İzlenen yol: '+trace.join(' → '),hint:'Turn right = sağa dön; turn left = sola dön. Go straight = düz ilerle. One block = bir kare, two blocks = iki kare. Dönüş yaparken yer değiştirmezsin.'}
 }
 const workshops=Array.from({length:6},(_,k)=>Array.from({length:20},(_,i)=>make(k+15,i)))
 const topics=D[15];D.splice(15,1,...workshops)
@@ -244,40 +457,49 @@ function face([h,v]){
  let ticks=Array.from({length:12},(_,j)=>'<text x="'+(100+78*Math.sin(j*Math.PI/6))+'" y="'+(105-78*Math.cos(j*Math.PI/6))+'" text-anchor="middle" fill="currentColor">'+(j||12)+'</text>').join('')
  return `<svg style="display:block;margin:auto" width="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="97" stroke="var(--line)" stroke-width="4" fill="var(--bg)"/>${ticks}<path d="M100 100V55" stroke="currentColor" stroke-width="7" stroke-linecap="round" transform="rotate(${h*30+v/2} 100 100)"/><path d="M100 100V34" stroke="var(--blue)" stroke-width="4" stroke-linecap="round" transform="rotate(${v*6} 100 100)"/><circle cx="100" cy="100" r="5" fill="var(--green)"/></svg>`
 }
-function choose(j){if(s.m===17&&selected.length===3&&!selected.includes(j))return notify("Önce seçtiğin kelimelerden birine dokunarak seçimi kaldır.");if(s.a[id()])s.a[id()].hidden=true;if(s.m===20)selected=[j];else if(selected.includes(j))selected=selected.filter(x=>x!==j);else selected.push(j);render()}
+function choose(j){if(s.m===17&&selected.length===3&&!selected.includes(j))return notify("Önce seçtiğin kelimelerden birine dokunarak seçimi kaldır.");if(s.a[id()])s.a[id()].hidden=true;if(s.m===20)selected=[j];else if(selected.includes(j))selected=selected.filter(x=>x!==j);else selected.push(j);s.draft[id()]=[...selected];save();render()}
 function attempt(){
  let m=s.m,i=pos(),q=D[m][i],v=$('#entry')?.value.trim(),ok=false,fix=[]
  if([15,18,19].includes(m)){
- if(!v)return notify('Cevabını yaz.')
+ if(!v||!norm(v))return notify('Cevabını yaz.');s.draft[id()]=v
  let result=test(v,q.opts||[q.ans,q.word]);ok=result.ok;fix=result.fix
  if(m===15&&(norm(v)===norm(q.text)||norm(v)===norm(repairs[i][1])))ok=false
- if(m===18&&ok&&fix.length&&/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/.test(fix.join(" ")))ok=q.opts.some(x=>norm(x)===norm(v))
  }else{
  if(selected.length!==({16:4,17:3,20:1})[m])return notify('Seçimlerini tamamla.')
  ok=m===16?selected.join()==='0,1,2,3':m===17?selected.every(x=>x<3):selected[0]===q.b
  v=selected.map(j=>(q.x||q.p)[j]).join(' · ')
  }
- if(guided&&s.round?.keys[s.round.at]===id()&&!s.round.tried){s.round.tried=true;if(ok)s.round.first++}
- let prev=s.a[id()],tries=(prev?.tries||0)+1,miss=prev?.miss||!ok
- s.a[id()]={v,ok,fix,tries,miss,due:ok&&miss&&!prev?.due?Date.now()+86400000:ok&&prev?.due>Date.now()?prev.due:0}
- save();render()
+ recordResult({v,ok,fix:ok?fix:[]});render()
 }
-function retry(m,i){let k=m+'-'+i;if(s.a[k])s.a[k].hidden=true;go(m,i)}
+function retry(m,i){let k=m+'-'+i;hideResult(k);delete s.draft[k];go(m,i)}
+function workshopDraft(el){s.draft[id()]=el.value;hideResult();let result=$('#workshopResult');if(result)result.hidden=true;save()}
+
+function routeMap(q,printed=false){
+ let f=routeDirections[q.facing],legend=printed?
+  '<div class="route-print-legend"><b>Kuzey ↑</b> · Başlangıç oku: '+f.arrow+' '+f.tr+' ('+f.en+')</div>':
+  '<div class="route-legend"><span class="route-north"><b>↑</b> Kuzey / North</span><div><strong>Başlangıç: '+esc(q.p[q.a])+'</strong><small>Baktığın yön: '+f.tr+' ('+f.en+')</small></div></div>'
+ let cells=q.p.map((w,j)=>{
+  let start=j===q.a,mark=start?'<span class="route-marker"><b class="route-arrow">'+f.arrow+'</b><small>Başlangıç</small></span>':'',inside=mark+'<span class="route-place">'+esc(w)+'</span>'
+  if(printed)return '<span class="route-cell'+(start?' route-origin':'')+'">'+inside+'</span>'
+  return '<button type="button" aria-label="'+esc(w+(start?' — başlangıç, '+f.tr+' yönüne bakıyor':''))+'" aria-pressed="'+selected.includes(j)+'" class="route-cell '+(start?'route-origin ':'')+(selected.includes(j)?'soft current':'')+'" onclick="choose('+j+')">'+inside+'</button>'
+ }).join('')
+ return legend+'<div class="'+(printed?'p-city ':'city ')+'route-city">'+cells+'</div>'
+}
 function workshop(m,i,q,r){
- let answered=r&&!r.hidden,task=['Cümlede bir kelime yanlış. O kelimenin doğru hâlini yaz.','Konuşmayı başlatan cümleyi seç. Sonra diğer cümlelere sırayla dokun.','Gruba uyan 3 kelimeyi seç. Seçimi kaldırmak için tekrar dokun.','Saati İngilizce yaz. Örneğin “half past two” yazabilirsin.',i<10?'Siparişteki ürünlerin fiyatlarını topla. Sonucu rakamla yaz.':'20 sterlinden sipariş tutarını çıkar. Kalan parayı yaz.','Bayraktan başla. Tarifi takip et ve ulaştığın kutuya dokun.'][m-15]
+ let answered=r&&!r.hidden,task=['Cümlede bir kelime yanlış. O kelimenin doğru hâlini yaz.','Konuşmayı başlatan cümleyi seç. Sonra diğer cümlelere sırayla dokun.','Gruba uyan 3 kelimeyi seç. Seçimi kaldırmak için tekrar dokun.','Saati İngilizce yaz. Örneğin “half past two” yazabilirsin.',i<10?'Siparişteki ürünlerin fiyatlarını topla. Sonucu rakamla yaz.':'20 sterlinden sipariş tutarını çıkar. Kalan parayı yaz.','Başlangıç karesinde okun gösterdiği yöne bak. Dönüşte aynı karede kal, düz ilerleme komutunda belirtilen kadar kare git. Son ulaştığın yere dokun.'][m-15]
  if(q.x&&!orderList.length){orderList=shuffle(q.x.map((_,j)=>j));if(orderList.slice(0,3).every(j=>j<3))orderList.reverse()}
  let content=''
  if(m===16||m===17)content='<p class="minor">'+selected.length+' / '+q.x.length/(m===17?2:1)+' seçildi</p>'+'<div class="row">'+orderList.map(j=>`<button class="${m===16?'full ':''}${selected.includes(j)?'soft current':''}" onclick="choose(${j})">${selected.includes(j)?m===16?selected.indexOf(j)+1+'. ':'✓ ':''}${q.x[j]}</button>`).join('')+'</div>'+(m===16&&selected.length?'<div class="box">'+selected.map((j,k)=>(k%2?'B':'A')+' · '+q.x[j]).join('<br>')+'</div>':'')
  if(m===18)content=face(clocks[i])
  if(m===19)content='<div class="box row">'+products.map(([w,p])=>'<span style="flex:1 0 100px">'+w+' <b style="display:inline;color:var(--green)">£'+p+'</b></span>').join('')+'</div>'
- if(m===20)content='<div class="city">'+q.p.map((w,j)=>`<button class="${selected.includes(j)?'soft current':''}" onclick="choose(${j})">${j===q.a?'⚑ ':''}${w}</button>`).join('')+'</div>'
- if([15,18,19].includes(m))content+=`<input id="entry" class="full actions" maxlength="160" placeholder="Cevabını yaz…" aria-label="Cevap" value="${answered?esc(r.v):''}" onkeydown="if(event.key==='Enter')attempt()">`
+ if(m===20)content=routeMap(q)
+ if([15,18,19].includes(m))content+=`<input id="entry" class="full actions" maxlength="160" placeholder="Cevabını yaz…" aria-label="Cevap" value="${esc(s.draft[id()]??(answered?r.v:''))}" oninput="workshopDraft(this)" onkeydown="if(event.key==='Enter')attempt()">`
  let inRound=guided&&s.round?.keys[s.round.at]===id()
  let peer=i<10?i+10:i-10
  let success=answered&&r.ok
  let head=inRound?'Günlük çalışma · '+(s.round.at+1)+' / 6':'Soru '+(i+1)+' / 20'
  let hint=q.hint
- let result=answered?`<div role="status" class="box"><b class="${success?'ok':'bad'}">${success?'✓ Doğru!':'Bir kez daha dene'}</b>${r.fix?.length?'Yazım önerisi → '+r.fix.join(', ')+'<br>':''}${success?q.ans+' '+listen(q.ans)+'<div>'+q.exp+'</div>':hint+'<details><summary>Çözümü göster</summary>'+q.ans+'<p>'+q.exp+'</p></details>'}</div>`:''
+ let result=answered?`<div id="workshopResult" role="status" class="box"><b class="${success?'ok':'bad'}">${success?'✓ Doğru!':'Bir kez daha dene'}</b>${r.fix?.length?'Yazım önerisi → '+r.fix.join(', ')+'<br>':''}${success?q.ans+' '+listen(q.ans)+'<div>'+q.exp+'</div>':hint+'<details><summary>Çözümü göster</summary>'+q.ans+'<p>'+q.exp+'</p></details>'}</div>`:''
  let next=inRound?`<button class="primary next" onclick="advance()">${s.round.at===5?'Sonucumu gör':'Sonraki soru →'}</button>`:`<button class="primary next" onclick="go(${i===19?21:m},${(i+1)%20})">${i===19?'Ana sayfaya dön':'Sonraki soru →'}</button>`
  return `<section class="card"><div class="between"><span class="tag">${head}</span><div class="row">${m===19||m===20?listen(q.text):''}<button aria-label="Tekrar listesine ekle veya çıkar" onclick="star()">${s.star[id()]?'★':'☆'}</button></div></div><div class="bar"><i style="width:${inRound?(s.round.at+1)*100/6:(i+1)*5}%"></i></div><p class="guide">${task}</p><h2>${q.text}</h2>${success?'':content}${success?'':`<div class="row actions"><button class="primary" onclick="attempt()">Kontrol et</button><button class="soft" onclick="$('#guide').hidden=!$('#guide').hidden">İpucu</button></div><div id="guide" class="box" hidden>${hint}</div>`}${result}${success?next+(inRound?'':'<button class="back actions" onclick="retry('+m+','+i+')">Yeniden çöz</button>'):inRound?'':`<div class="between actions"><button ${i?'':'disabled'} onclick="go(${m},${i-1})">← Önceki</button><button onclick="go(${m},${(i+1)%20})">Geç →</button></div>`}</section>${inRound?'':`<details class="entry"><summary>Soru seç</summary>${map(D[m],j=>s.a[m+'-'+j],i)}</details>`}`
 
@@ -306,7 +528,7 @@ const icons=[
 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2',
 'M2 4h3l3 12h11l3-9H6M10 20h.5M18 20h.5',
 'M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15M15 6v15',
-'M3 10l9-8 9 8v11h-6v-7H9v7H3z']
+'M3 10l9-8 9 8v11h-6v-7H9v7H3z', 'M3 5h5v14H3zM10 5h5v14h-5zM17 5h4v14h-4zM5 9h1M12 13h1M19 9h1','M3 3h6v6H3zM9 3h6v6H9zM15 3h6v6h-6zM9 9h6v6H9zM9 15h6v6H9zM15 15h6v6h-6z']
 function icon(j){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[j]+'"/></svg>'}
 const art=`<svg class="art" viewBox="0 0 300 230" aria-hidden="true">
 <defs><linearGradient id="mint" x2="1" y2="1"><stop stop-color="#88f6e0"/><stop offset="1" stop-color="#2bc6b1"/></linearGradient><linearGradient id="pages"><stop stop-color="#fffae7"/><stop offset="1" stop-color="#ffd8ac"/></linearGradient></defs>
@@ -317,25 +539,26 @@ const art=`<svg class="art" viewBox="0 0 300 230" aria-hidden="true">
 <g transform="rotate(9 188 45)"><path d="M144 14h90q18 0 18 18v24q0 18-18 18h-48l-20 17 2-17h-24q-18 0-18-18V32q0-18 18-18" fill="#fff"/><text x="189" y="54" fill="#4931bb" font-size="30" text-anchor="middle" font-weight="800">Hello!</text></g>
 <path d="M65 17q1 16 17 18-16 2-17 18-2-16-18-18 16-2 18-18M264 83q1 12 13 13-12 1-13 13-1-12-13-13 12-1 13-13" fill="#ffdd75"/><path d="M26 126h16m-8-8v16m226 33h12m-6-6v12" stroke="#a3fbea" stroke-width="4" stroke-linecap="round"/></svg>`
 let category=0
-const sets=[[0,1,4,5,16,17],[0,1,2,3,6,15],[4,5,7,9,10,16],[17,18,19,20,11,8],[8,12,13,14]]
+const sets=[[0,1,4,5,22,23],[0,1,2,3,6,15],[4,5,7,9,10,16,22],[17,18,19,20,22,23,11,8,16],[8,12,13,14]]
 function tile(j,k){
- let graded=j<8||j===9||j>=15
+ let graded=gradedModes.has(j)
  let size=j===13?list().length:j===14?50:j===12?0:D[j].length
  let correct=graded?D[j].filter((_,i)=>s.a[j+'-'+i]?.ok).length:0
- let sub=graded?(correct?correct+' / '+size+' doğru':size+' soru'):({8:'24 kart',10:'4 yazma görevi',11:'3 oyun',12:'Dil bilgisi ve sözlük',13:size+' soru',14:'50 soru · 50 dakika'})[j]
+ let sub=graded?(correct?correct+' / '+size+' doğru':size+(j===23?' bulmaca':' soru')):({8:D[8].length+' kart',10:D[10].length+' yazma görevi',11:D[11].length+' oyun',12:'Dil bilgisi ve sözlük',13:size+' soru',14:'50 soru · 50 dakika'})[j]
  let label=({0:'Çoktan seçmeli',5:'Dinle ve yaz',16:'Diyalog sıralama',17:'Kelime avı',12:'Konu özeti',15:'Hatayı düzelt'})[j]||names[j]
  return `<button class="tile hue${k}" onclick="go(${j})"><span class="symbol">${icon(j)}</span><span>${label}<small>${sub}</small></span><span class="chev">›</span></button>`
 }
 function home(){
  let r=s.round?.date===new Date().toLocaleDateString('tr-TR')?s.round:null
- let answers=Object.keys(s.a).filter(k=>!k.startsWith('8-')),count=answers.filter(k=>s.a[k].ok).length,wrong=answers.length-count
- let percent=Math.round(count/325*100)
+ let count=gradedBank.filter(e=>s.a[e.id]?.ok).length,total=gradedBank.length
+ let percent=Math.round(count/total*100)
  return `<div class="overview"><section class="start"><div><small>GÜNLÜK ÇALIŞMA</small>
  <h1>${!r?'6 soruyla başla':r.at===6?'Turu tamamladın!':'Devam edelim'}</h1>
  <p>${!r?'Kelime avından kısa bir diyaloğa, her soruda farklı bir beceri çalış.':r.at===6?'6 sorunun '+r.first+' tanesini ilk denemede doğru yaptın.':'6 sorudan '+r.at+' tanesini tamamladın.'}</p>
  <button onclick="daily()">${!r?'Başla':r.at===6?'Yeni tur':'Devam et'} <span>→</span></button></div>${art}</section>
- <section class="stats"><h3>İlerlemem</h3><div class="statrow"><div class="ring" style="--p:${count/325*100}%"><b>%${percent}</b></div><div><strong>${count} <small>/ 325</small></strong><small>doğru cevap</small></div></div>
+ <section class="stats"><h3>İlerlemem</h3><div class="statrow"><div class="ring" style="--p:${count/total*100}%"><b>%${percent}</b></div><div><strong>${count} <small>/ ${total}</small></strong><small>doğru görev</small></div></div>
  <button onclick="go(13)">${icon(13)} Tekrar listem <b>${list().length}</b> ›</button></section></div>
+ <div class="pool-summary"><b>${printBank.length} yazdırılabilir etkinlik</b> · ${D[5].length} dinleme sorusu yalnızca dijital. ${D[8].length} kart, ${D[10].length} serbest yazma ve ${D[11].length} eşleştirme ilerleme puanına dahil değildir.</div>
  <div class="sectiontitle"><h2>Ne çalışmak istersin?</h2><button class="back" onclick="go(12)">${icon(12)} Konu özeti</button></div>
  <div class="filters">${['Öne çıkanlar','Dil bilgisi','Dinleme ve yazma','Oyunlar','Tekrar ve sınav'].map((t,j)=>`<button aria-pressed="${category===j}" onclick="category=${j};render()">${t}</button>`).join('')}</div>
  <div class="tiles">${sets[category].map(tile).join('')}</div>
@@ -344,21 +567,455 @@ function home(){
 function daily(){guided=true;
  let date=new Date().toLocaleDateString('tr-TR')
  if(!s.round||s.round.date!==date||s.round.at===6){
- let keys=[17,18,20,19,15,16].map(m=>{
+ let keys=[22,23,...shuffle([17,18,20,19,15,16]).slice(0,4)].map(m=>{
  let ids=D[m].map((_,i)=>m+'-'+i),get=k=>s.a[k]
  return ids.find(k=>get(k)?.due&&get(k).due<=Date.now())||ids.find(k=>get(k)&&!get(k).ok)||ids.find(k=>!get(k))||ids.find(k=>!get(k).due)||ids[0]})
  s.round={date,keys,at:0,first:0}
  }
  step()
 }
-function step(){let r=s.round;if(r.at===6){go(21);return}let [m,i]=r.keys[r.at].split('-').map(Number);retry(m,i)}
-function advance(){let r=s.round;if(!s.a[id()]?.ok||s.a[id()].hidden)return;r.at++;delete r.tried;step()}
+function step(){let r=s.round;if(!r||r.at>=r.keys.length){go(21);return}let [m,i]=r.keys[r.at].split('-').map(Number);if(r.entered===r.at)go(m,i);else{r.entered=r.at;retry(m,i)}}
+function advance(){let r=s.round;if(!guided||!r||r.keys[r.at]!==id()||!s.a[id()]?.ok||s.a[id()].hidden)return;r.at++;delete r.tried;step()}
 function dailyBox(){
  let r=s.round?.date===new Date().toLocaleDateString('tr-TR')?s.round:null
  return '<div class="box"><b>Günlük tur · 6 farklı görev</b>'+(r?.at===6?'<p>Tur tamamlandı. İlk denemede '+r.first+' doğru, tekrar deneyerek '+(6-r.first)+' doğru.</p>':'<p>Önce zamanı gelen tekrarlar ve yanlışlar, ardından yeni sorular.</p>')+'<button class="primary" onclick="daily()">'+(!r?'Tura başla':r.at===6?'Yeni tur başlat':'Devam et · '+r.at+'/6')+'</button></div>'
 }
 
-names.push('Çalışma planım')
-const menu=[21,15,16,17,18,19,20,...Array.from({length:15},(_,j)=>j)]
-s.m=21;theme();render()
+names.push('Çalışma planım','Eksik harf tamamlama','Çengel bulmaca')
+const menu=[21,15,16,17,18,19,20,22,23,...Array.from({length:15},(_,j)=>j)]
+// Kelime çalışmaları: her harf tek kutuya yazılır, kesişen kelimeler aynı kutuyu paylaşır.
+D[22]=[{"word": "coat", "clue": "Palto", "holes": [1], "title": "Kıyafetler", "tags": "clothes vocab"}, {"word": "scarf", "clue": "Atkı", "holes": [2, 4], "title": "Kıyafetler", "tags": "clothes vocab"}, {"word": "dress", "clue": "Elbise", "holes": [0, 3], "title": "Kıyafetler", "tags": "clothes vocab"}, {"word": "bread", "clue": "Ekmek", "holes": [2, 4], "title": "Yiyecek ve içecekler", "tags": "food vocab"}, {"word": "cheese", "clue": "Peynir", "holes": [3, 5], "title": "Yiyecek ve içecekler", "tags": "food vocab"}, {"word": "milk", "clue": "Süt", "holes": [0], "title": "Yiyecek ve içecekler", "tags": "food vocab"}, {"word": "bank", "clue": "Banka", "holes": [3], "title": "Şehirdeki yerler", "tags": "place vocab"}, {"word": "park", "clue": "Park", "holes": [0], "title": "Şehirdeki yerler", "tags": "place vocab"}, {"word": "cafe", "clue": "Kafe", "holes": [1], "title": "Şehirdeki yerler", "tags": "place vocab"}, {"word": "mother", "clue": "Anne", "holes": [0, 4], "title": "Aile", "tags": "family vocab"}, {"word": "father", "clue": "Baba", "holes": [1, 5], "title": "Aile", "tags": "family vocab"}, {"word": "sister", "clue": "Kız kardeş", "holes": [0, 2], "title": "Aile", "tags": "family vocab"}, {"word": "red", "clue": "Kırmızı", "holes": [2], "title": "Renkler", "tags": "adjective vocab"}, {"word": "green", "clue": "Yeşil", "holes": [1, 3], "title": "Renkler", "tags": "adjective vocab"}, {"word": "blue", "clue": "Mavi", "holes": [3], "title": "Renkler", "tags": "adjective vocab"}, {"word": "read", "clue": "Okumak", "holes": [2], "title": "Günlük fiiller", "tags": "routine vocab"}, {"word": "write", "clue": "Yazmak", "holes": [2, 4], "title": "Günlük fiiller", "tags": "routine vocab"}, {"word": "eat", "clue": "Yemek yemek", "holes": [2], "title": "Günlük fiiller", "tags": "routine vocab"}, {"word": "book", "clue": "Kitap", "holes": [3], "title": "Okuldaki eşyalar", "tags": "school vocab"}, {"word": "pen", "clue": "Kalem (mürekkepli)", "holes": [2], "title": "Okuldaki eşyalar", "tags": "school vocab"}, {"word": "pencil", "clue": "Kurşun kalem", "holes": [3, 5], "title": "Okuldaki eşyalar", "tags": "school vocab"}, {"word": "one", "clue": "Bir (1)", "holes": [2], "title": "Sayılar", "tags": "clock vocab"}, {"word": "two", "clue": "İki (2)", "holes": [0], "title": "Sayılar", "tags": "clock vocab"}, {"word": "three", "clue": "Üç (3)", "holes": [0, 2], "title": "Sayılar", "tags": "clock vocab"}, {"word": "bird", "clue": "Kuş", "holes": [1], "title": "Hayvanlar", "tags": "animal vocab"}, {"word": "cat", "clue": "Kedi", "holes": [1], "title": "Hayvanlar", "tags": "animal vocab"}, {"word": "dog", "clue": "Köpek", "holes": [2], "title": "Hayvanlar", "tags": "animal vocab"}, {"word": "cold", "clue": "Soğuk", "holes": [2], "title": "Hava durumu", "tags": "weather adjective vocab"}, {"word": "hot", "clue": "Sıcak", "holes": [2], "title": "Hava durumu", "tags": "weather adjective vocab"}, {"word": "warm", "clue": "Ilık", "holes": [0], "title": "Hava durumu", "tags": "weather adjective vocab"}]
+D[23]=[{"w": 8, "h": 7, "entries": [{"n": 1, "word": "dress", "clue": "Elbise", "x": 1, "y": 1, "dir": "V", "cx": 1, "cy": 0}, {"n": 2, "word": "coat", "clue": "Palto", "x": 5, "y": 1, "dir": "V", "cx": 5, "cy": 0}, {"n": 3, "word": "skirt", "clue": "Etek", "x": 3, "y": 2, "dir": "V", "cx": 3, "cy": 1}, {"n": 4, "word": "scarf", "clue": "Atkı", "x": 7, "y": 2, "dir": "V", "cx": 7, "cy": 1}, {"n": 5, "word": "shoes", "clue": "Ayakkabılar", "x": 3, "y": 2, "dir": "H", "cx": 2, "cy": 2}, {"n": 6, "word": "shirt", "clue": "Gömlek", "x": 1, "y": 4, "dir": "H", "cx": 0, "cy": 4}], "title": "Kıyafetler", "tags": "clothes vocab"}, {"w": 10, "h": 8, "entries": [{"n": 1, "word": "cheese", "clue": "Peynir", "x": 8, "y": 1, "dir": "V", "cx": 8, "cy": 0}, {"n": 2, "word": "bread", "clue": "Ekmek", "x": 4, "y": 3, "dir": "V", "cx": 4, "cy": 2}, {"n": 3, "word": "milk", "clue": "Süt", "x": 2, "y": 4, "dir": "V", "cx": 2, "cy": 3}, {"n": 4, "word": "butter", "clue": "Tereyağı", "x": 4, "y": 3, "dir": "H", "cx": 3, "cy": 3}, {"n": 5, "word": "rice", "clue": "Pirinç", "x": 1, "y": 5, "dir": "H", "cx": 0, "cy": 5}, {"n": 6, "word": "apple", "clue": "Elma", "x": 4, "y": 6, "dir": "H", "cx": 3, "cy": 6}], "title": "Yiyecek ve içecekler", "tags": "food vocab"}, {"w": 7, "h": 10, "entries": [{"n": 1, "word": "park", "clue": "Park", "x": 6, "y": 1, "dir": "V", "cx": 6, "cy": 0}, {"n": 2, "word": "shop", "clue": "Dükkân", "x": 3, "y": 1, "dir": "H", "cx": 2, "cy": 1}, {"n": 3, "word": "cafe", "clue": "Kafe", "x": 4, "y": 3, "dir": "V", "cx": 4, "cy": 2}, {"n": 4, "word": "school", "clue": "Okul", "x": 1, "y": 4, "dir": "V", "cx": 1, "cy": 3}, {"n": 5, "word": "bank", "clue": "Banka", "x": 3, "y": 4, "dir": "H", "cx": 2, "cy": 4}, {"n": 6, "word": "hotel", "clue": "Otel", "x": 1, "y": 6, "dir": "H", "cx": 0, "cy": 6}], "title": "Şehirdeki yerler", "tags": "place vocab"}, {"w": 10, "h": 8, "entries": [{"n": 1, "word": "uncle", "clue": "Dayı veya amca", "x": 6, "y": 1, "dir": "V", "cx": 6, "cy": 0}, {"n": 2, "word": "sister", "clue": "Kız kardeş", "x": 4, "y": 2, "dir": "V", "cx": 4, "cy": 1}, {"n": 3, "word": "mother", "clue": "Anne", "x": 9, "y": 2, "dir": "V", "cx": 9, "cy": 1}, {"n": 4, "word": "cousin", "clue": "Kuzen", "x": 1, "y": 2, "dir": "H", "cx": 0, "cy": 2}, {"n": 5, "word": "father", "clue": "Baba", "x": 2, "y": 5, "dir": "H", "cx": 1, "cy": 5}, {"n": 6, "word": "brother", "clue": "Erkek kardeş", "x": 3, "y": 7, "dir": "H", "cx": 2, "cy": 7}], "title": "Aile", "tags": "family vocab"}, {"w": 8, "h": 10, "entries": [{"n": 1, "word": "yellow", "clue": "Sarı", "x": 3, "y": 1, "dir": "V", "cx": 3, "cy": 0}, {"n": 2, "word": "green", "clue": "Yeşil", "x": 5, "y": 1, "dir": "V", "cx": 5, "cy": 0}, {"n": 3, "word": "red", "clue": "Kırmızı", "x": 5, "y": 2, "dir": "H", "cx": 4, "cy": 2}, {"n": 4, "word": "blue", "clue": "Mavi", "x": 2, "y": 3, "dir": "H", "cx": 1, "cy": 3}, {"n": 5, "word": "black", "clue": "Siyah", "x": 1, "y": 5, "dir": "V", "cx": 1, "cy": 4}, {"n": 6, "word": "brown", "clue": "Kahverengi", "x": 1, "y": 5, "dir": "H", "cx": 0, "cy": 5}], "title": "Renkler", "tags": "adjective vocab"}, {"w": 7, "h": 9, "entries": [{"n": 1, "word": "walk", "clue": "Yürümek", "x": 5, "y": 1, "dir": "V", "cx": 5, "cy": 0}, {"n": 2, "word": "eat", "clue": "Yemek yemek", "x": 4, "y": 2, "dir": "H", "cx": 3, "cy": 2}, {"n": 3, "word": "write", "clue": "Yazmak", "x": 2, "y": 4, "dir": "V", "cx": 2, "cy": 3}, {"n": 4, "word": "read", "clue": "Okumak", "x": 4, "y": 4, "dir": "V", "cx": 4, "cy": 3}, {"n": 5, "word": "work", "clue": "Çalışmak", "x": 2, "y": 4, "dir": "H", "cx": 1, "cy": 4}, {"n": 6, "word": "study", "clue": "Ders çalışmak", "x": 1, "y": 7, "dir": "H", "cx": 0, "cy": 7}], "title": "Günlük fiiller", "tags": "routine vocab"}, {"w": 8, "h": 7, "entries": [{"n": 1, "word": "eraser", "clue": "Silgi", "x": 1, "y": 1, "dir": "V", "cx": 1, "cy": 0}, {"n": 2, "word": "pencil", "clue": "Kurşun kalem", "x": 3, "y": 1, "dir": "V", "cx": 3, "cy": 0}, {"n": 3, "word": "board", "clue": "Yazı tahtası", "x": 7, "y": 1, "dir": "V", "cx": 7, "cy": 0}, {"n": 4, "word": "pen", "clue": "Kalem (mürekkepli)", "x": 3, "y": 1, "dir": "H", "cx": 2, "cy": 1}, {"n": 5, "word": "chair", "clue": "Sandalye", "x": 3, "y": 4, "dir": "H", "cx": 2, "cy": 4}, {"n": 6, "word": "ruler", "clue": "Cetvel", "x": 1, "y": 6, "dir": "H", "cx": 0, "cy": 6}], "title": "Okuldaki eşyalar", "tags": "school vocab"}, {"w": 6, "h": 8, "entries": [{"n": 1, "word": "one", "clue": "Bir (1)", "x": 3, "y": 1, "dir": "V", "cx": 3, "cy": 0}, {"n": 2, "word": "two", "clue": "İki (2)", "x": 1, "y": 1, "dir": "H", "cx": 0, "cy": 1}, {"n": 3, "word": "three", "clue": "Üç (3)", "x": 2, "y": 3, "dir": "V", "cx": 2, "cy": 2}, {"n": 4, "word": "nine", "clue": "Dokuz (9)", "x": 4, "y": 3, "dir": "V", "cx": 4, "cy": 2}, {"n": 5, "word": "ten", "clue": "On (10)", "x": 2, "y": 3, "dir": "H", "cx": 1, "cy": 3}, {"n": 6, "word": "seven", "clue": "Yedi (7)", "x": 1, "y": 6, "dir": "H", "cx": 0, "cy": 6}], "title": "Sayılar", "tags": "clock vocab"}, {"w": 9, "h": 6, "entries": [{"n": 1, "word": "horse", "clue": "At", "x": 3, "y": 1, "dir": "V", "cx": 3, "cy": 0}, {"n": 2, "word": "dog", "clue": "Köpek", "x": 5, "y": 1, "dir": "V", "cx": 5, "cy": 0}, {"n": 3, "word": "cat", "clue": "Kedi", "x": 7, "y": 1, "dir": "V", "cx": 7, "cy": 0}, {"n": 4, "word": "duck", "clue": "Ördek", "x": 5, "y": 1, "dir": "H", "cx": 4, "cy": 1}, {"n": 5, "word": "frog", "clue": "Kurbağa", "x": 2, "y": 3, "dir": "H", "cx": 1, "cy": 3}, {"n": 6, "word": "sheep", "clue": "Koyun", "x": 1, "y": 5, "dir": "H", "cx": 0, "cy": 5}], "title": "Hayvanlar", "tags": "animal vocab"}, {"w": 8, "h": 7, "entries": [{"n": 1, "word": "hot", "clue": "Sıcak", "x": 3, "y": 1, "dir": "V", "cx": 3, "cy": 0}, {"n": 2, "word": "windy", "clue": "Rüzgârlı", "x": 5, "y": 1, "dir": "V", "cx": 5, "cy": 0}, {"n": 3, "word": "warm", "clue": "Ilık", "x": 1, "y": 3, "dir": "V", "cx": 1, "cy": 2}, {"n": 4, "word": "wet", "clue": "Islak", "x": 1, "y": 3, "dir": "H", "cx": 0, "cy": 3}, {"n": 5, "word": "dry", "clue": "Kuru", "x": 5, "y": 4, "dir": "H", "cx": 4, "cy": 4}, {"n": 6, "word": "rainy", "clue": "Yağmurlu", "x": 1, "y": 5, "dir": "H", "cx": 0, "cy": 5}], "title": "Hava durumu", "tags": "weather adjective vocab"}]
+const gameArrow=d=>d==='H'?'→':'↓'
+const gameCoord=(x,y)=>x+'-'+y
+function puzzleCells(q){
+ let letters={},clues={},words={}
+ for(let e of q.entries){
+  clues[gameCoord(e.cx,e.cy)]=e;words[e.n]=[]
+  for(let i=0;i<e.word.length;i++){
+   let k=gameCoord(e.x+(e.dir==='H'?i:0),e.y+(e.dir==='V'?i:0))
+   if(!letters[k])letters[k]={ch:e.word[i],entries:[]}
+   letters[k].entries.push(e.n);words[e.n].push(k)
+  }
+ }
+ return {letters,clues,words}
+}
+function gameExpected(m,q){
+ if(m===22)return Object.fromEntries(q.holes.map(i=>[String(i),q.word[i]]))
+ return Object.fromEntries(Object.entries(puzzleCells(q).letters).map(([k,v])=>[k,v.ch]))
+}
+function gameDraft(){
+ let k=id(),v=s.draft[k];if(!v||typeof v!=='object'||Array.isArray(v))s.draft[k]={}
+ return s.draft[k]
+}
+let activeClue=null
+function gameInput(k,label,value,state){
+ return `<input type="text" class="wg-letter ${state}" id="wg-${k}" data-letter="${k}" aria-label="${esc(label)}" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="text" maxlength="1" value="${esc(value||'')}" onfocus="wgFocus(this)" oninput="wgInput(this)" onkeydown="wgKey(event,this)" onpaste="wgPaste(event,this)" ${state==='bad'?'aria-invalid="true"':''}>`
+}
+function missingMarkup(q,printed=false,r){
+ let v=printed?{}:gameDraft()
+ return '<div class="'+(printed?'wp-missing':'wg-missing')+'">'+[...q.word].map((ch,j)=>{
+  if(!q.holes.includes(j))return '<span class="wg-fixed">'+ch.toUpperCase()+'</span>'
+  if(printed)return '<span class="wg-empty" aria-label="Eksik harf"></span>'
+  let state=r&&!r.hidden&&v[j]?v[j]===ch?'correct':'bad':''
+  return gameInput(String(j),j+1+'. harf',v[j],state)
+ }).join('')+'</div>'
+}
+// Vector print grid: exact cell positions remain aligned in print and PDF, even if a print engine shrinks empty HTML table cells.
+function printCrosswordGrid(q){
+ const step=32,margin=1,grid=puzzleCells(q),w=q.w*step+2*margin,h=q.h*step+2*margin
+ let cells=''
+ for(let y=0;y<q.h;y++)for(let x=0;x<q.w;x++){
+   const key=gameCoord(x,y),cl=grid.clues[key],letter=grid.letters[key]
+   if(!cl&&!letter)continue
+   const px=x*step+margin,py=y*step+margin
+   cells+='<rect x="'+px+'" y="'+py+'" width="'+step+'" height="'+step+'" fill="'+(cl?'#eee':'#fff')+'" stroke="#111" stroke-width="1.2" data-cell="'+key+'" class="'+(cl?'wp-grid-clue':'wp-grid-answer')+'"/>'
+   if(cl)cells+='<text x="'+(px+8)+'" y="'+(py+20)+'" text-anchor="middle" fill="#111" font-size="12" font-weight="bold">'+cl.n+'</text><text x="'+(px+23)+'" y="'+(py+21)+'" text-anchor="middle" fill="#111" font-size="17" font-weight="bold">'+gameArrow(cl.dir)+'</text>'
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" class="wp-print-grid" role="img" aria-label="Numaralı çengel bulmaca: '+esc(q.title)+'" width="'+(q.w*6.6).toFixed(1)+'mm" height="'+(q.h*6.6).toFixed(1)+'mm" viewBox="0 0 '+w+' '+h+'" font-family="Arial, sans-serif"><title>'+esc(q.title)+' – boş bulmaca ızgarası</title>'+cells+'</svg>'
+}
+function crosswordMarkup(q,printed=false,r){
+ let {letters,clues}=puzzleCells(q),v=printed?{}:gameDraft(),html='<table class="'+(printed?'wp-cross':'wg-cross')+'" aria-label="Çengel bulmaca, numaralı ok kutularından başla" style="--cols:'+q.w+';--rows:'+q.h+(printed?';width:'+(q.w*6.6).toFixed(1)+'mm':'')+'"><tbody>'
+ for(let y=0;y<q.h;y++){
+  html+='<tr>'
+  for(let x=0;x<q.w;x++){
+   let k=gameCoord(x,y),cl=clues[k],cell=letters[k]
+   if(cl){
+    let mark='<b>'+cl.n+'</b><span>'+gameArrow(cl.dir)+'</span>'
+    html+='<td class="wg-cluecell"'+(printed?' style="width:6.6mm;height:6.6mm"':'')+'>'+(printed?mark:`<button type="button" onclick="wgSelectClue(${cl.n})" aria-label="${cl.n}. ${esc(cl.clue)}, ${cl.dir==='H'?'sağa':'aşağı'}, ${cl.word.length} harf">${mark}</button>`)+'</td>'
+   }else if(cell){
+    let state=r&&!r.hidden&&v[k]?v[k]===cell.ch?'correct':'bad':''
+    html+='<td class="wg-answercell"'+(printed?' style="width:6.6mm;height:6.6mm"':'')+'>'+(printed?'&nbsp;':gameInput(k,(y+1)+'. satır, '+(x+1)+'. sütun',v[k],state))+'</td>'
+   }else html+='<td class="wg-block" aria-hidden="true"'+(printed?' style="width:6.6mm;height:6.6mm"':'')+'>'+(printed?'&nbsp;':'')+'</td>'
+  }
+  html+='</tr>'
+ }
+ html+='</tbody></table>'
+ if(printed){
+   const across=q.entries.filter(e=>e.dir==='H').sort((a,b)=>a.n-b.n),down=q.entries.filter(e=>e.dir==='V').sort((a,b)=>a.n-b.n)
+   const clue=e=>e?'<div class="wp-clue-row" data-clue-number="'+e.n+'"><b>'+e.n+' '+gameArrow(e.dir)+'</b> &nbsp; '+esc(e.clue)+' <small>('+e.word.length+' harf)</small></div>':''
+   const rows=Array.from({length:Math.max(across.length,down.length)},(_,i)=>'<tr><td>'+clue(across[i])+'</td><td>'+clue(down[i])+'</td></tr>').join('')
+   return '<div class="wp-puzzle-layout">'+printCrosswordGrid(q)+'<div class="wp-clue-heading">İpuçları (İngilizcesini yaz)</div><table class="wp-clue-table" style="width:100%"><thead><tr><th scope="col">Sağa (→)</th><th scope="col">Aşağı (↓)</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+ }
+ return html+'<div class="wg-clues">'+q.entries.map(e=>{
+  let label='<b>'+e.n+' '+gameArrow(e.dir)+'</b> '+esc(e.clue)+' <small>('+e.word.length+' harf)</small>'
+  return `<button type="button" data-clue="${e.n}" onclick="wgSelectClue(${e.n})">${label}</button>`
+ }).join('')+'</div>'
+}
+function wgSequence(k){
+ let m=s.m,q=D[m][pos()]
+ if(m===22)return q.holes.map(String)
+ let grid=puzzleCells(q),cell=grid.letters[k]
+ if(!cell)return []
+ if(!cell.entries.includes(activeClue))activeClue=cell.entries[0]
+ return grid.words[activeClue]||[]
+}
+function wgHighlight(seq){
+ if(s.m!==23)return
+ document.querySelectorAll('.wg-letter').forEach(el=>el.classList.toggle('word-active',seq.includes(el.dataset.letter)))
+ document.querySelectorAll('[data-clue]').forEach(el=>el.classList.toggle('clue-active',Number(el.dataset.clue)===activeClue))
+}
+function wgFocus(el){let seq=wgSequence(el.dataset.letter);wgHighlight(seq);el.select()}
+function wgSelectClue(n){
+ let grid=puzzleCells(D[23][pos()]),seq=grid.words[n];if(!seq)return
+ activeClue=n;wgHighlight(seq);let v=gameDraft();let k=seq.find(k=>!v[k])||seq[0];$('#wg-'+k)?.focus()
+}
+function wgMarkEdited(){
+ let r=s.a[id()];if(r)r.hidden=true
+ let result=$('#wordResult');if(result)result.hidden=true;let next=$('#wgAdvance');if(next)next.hidden=true
+}
+function wgSetLetter(el,ch){
+ let v=gameDraft(),k=el.dataset.letter
+ ch=String(ch||'').toLowerCase().replace(/[^a-z]/g,'').slice(-1)
+ if(ch)v[k]=ch;else delete v[k]
+ el.value=ch;el.classList.remove('correct','bad');el.removeAttribute('aria-invalid')
+ wgMarkEdited();save();return ch
+}
+function wgInput(el){
+ let k=el.dataset.letter,ch=wgSetLetter(el,el.value),seq=wgSequence(k),i=seq.indexOf(k)
+ if(ch&&i>=0&&i+1<seq.length)$('#wg-'+seq[i+1])?.focus()
+}
+function wgKey(event,el){
+ let k=el.dataset.letter,seq=wgSequence(k),i=seq.indexOf(k)
+ if(event.key==='Enter'){event.preventDefault();checkWordGame();return}
+ if(event.key==='Backspace'&&!el.value&&i>0){event.preventDefault();$('#wg-'+seq[i-1])?.focus();return}
+ if(s.m===23&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.key)){
+  let [x,y]=k.split('-').map(Number),delta={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[event.key]
+  let next=$('#wg-'+gameCoord(x+delta[0],y+delta[1]))
+  if(next){event.preventDefault();let grid=puzzleCells(D[23][pos()]),dir=delta[0]?'H':'V';let possible=grid.letters[k].entries.find(n=>D[23][pos()].entries.find(e=>e.n===n).dir===dir&&grid.words[n].includes(next.dataset.letter));if(possible)activeClue=possible;next.focus()}
+ }
+}
+function wgPaste(event,el){
+ let raw=event.clipboardData?.getData('text')||'',letters=[...raw.toLowerCase().replace(/[^a-z]/g,'')];if(!letters.length)return
+ event.preventDefault();let seq=wgSequence(el.dataset.letter),i=seq.indexOf(el.dataset.letter)
+ for(let j=0;j<letters.length&&i+j<seq.length;j++){let cell=$('#wg-'+seq[i+j]);if(cell)wgSetLetter(cell,letters[j])}
+ let next=seq[Math.min(seq.length-1,i+letters.length)];$('#wg-'+next)?.focus()
+}
+function checkWordGame(){
+ let m=s.m,q=D[m][pos()],expected=gameExpected(m,q),v=gameDraft(),keys=Object.keys(expected),correct=keys.filter(k=>v[k]===expected[k]).length,filled=keys.filter(k=>v[k]).length
+ if(!filled)return notify('Önce boş kutulara harf yaz.')
+ let ok=correct===keys.length
+ recordResult({ok,v:{...v},correct,filled,total:keys.length});render()
+}
+
+function resetWordGame(m,i){let k=m+'-'+i;delete s.draft[k];if(s.a[k])s.a[k].hidden=true;activeClue=null;save();go(m,i)}
+function renderWordGame(m,i,q,r){
+ let solved=r&&!r.hidden&&r.ok,shown=r&&!r.hidden,round=guided&&s.round?.keys[s.round.at]===id()
+ let instructions=m===22?'Türkçe anlamı verilen İngilizce kelimeyi tamamla. Her boş kutuya bir harf yaz.':'Numaralı ok kutusundan başla. → işaretinde sağa, ↓ işaretinde aşağı doğru yaz. Her beyaz kutuya bir harf gir; kesişen kelimeler aynı harfi paylaşır.'
+ let content=m===22?`<div class="wg-clue"><small>Türkçe anlamı</small><h2>${esc(q.clue)}</h2><p>${q.word.length} harf</p></div>${missingMarkup(q,false,r)}`:crosswordMarkup(q,false,r)
+ let solution=m===22?'<strong>'+esc(q.word.toUpperCase())+'</strong> '+listen(q.word,'Dinle'):q.entries.map(e=>'<div class="between"><span>'+esc(e.clue)+' · <b>'+esc(e.word)+'</b></span>'+listen(e.word,'Dinle')+'</div>').join('')
+ let result=shown?`<div class="box" id="wordResult" role="status"><b class="${solved?'ok':'bad'}">${solved?'✓ Doğru!':r.correct+' / '+r.total+' harf doğru'}</b>${solved?'<div>'+solution+'</div>':'<p>'+(r.filled<r.total?'Henüz boş kutular var. ':'')+'Kırmızı kutuları düzelt. </p><details><summary>Çözümü göster</summary>'+solution+'</details>'}</div>`:'<div id="wordResult" hidden></div>'
+ return `<section class="card wg-card"><div class="between"><span class="tag">${round?'Günlük çalışma · '+(s.round.at+1)+' / 6':q.title.toLocaleUpperCase('tr')+' · '+(i+1)+' / '+D[m].length}</span><button aria-label="Tekrar listesine ekle" onclick="star()">${s.star[id()]?'★':'☆'}</button></div><div class="bar"><i style="width:${round?(s.round.at+1)*100/6:(i+1)*100/D[m].length}%"></i></div><p class="guide">${instructions}</p>${content}<div class="row actions"><button class="primary" onclick="checkWordGame()">Kontrol et</button><button class="soft" onclick="resetWordGame(${m},${i})">Kutuları temizle</button></div>${result}${round?(solved?'<button id="wgAdvance" class="primary next" onclick="advance()">Sonraki görev →</button>':''):`<div class="between actions"><button ${i?'':'disabled'} onclick="go(${m},${i-1})">← Önceki</button><button class="${solved?'primary':'soft'}" onclick="go(${m},${(i+1)%D[m].length})">Sonraki →</button></div>`}</section>${round?'':`<details class="entry"><summary>${m===23?'Bulmaca':'Soru'} seç</summary>${map(D[m],j=>s.a[m+'-'+j],i)}</details>`}`
+}
+
+// Yazdırma: çalışma etkinliklerinden bağımsız, tekrar kullanılabilir soru listesi.
+const activityTypes=[0,1,2,3,4,5,6,7,8,9,10,11,15,16,17,18,19,20,22,23]
+const printTypes=activityTypes.filter(m=>m!==5)
+const labels={0:'Çoktan seçmeli',1:'Boşluk doldurma',2:'Doğru / Yanlış',3:'Kısa boşluk doldurma',4:'Çeviri',6:'Paragraf tamamlama',7:'Kelime yazma',8:'Bilgi kartları',9:'Cümle kurma',10:'Serbest yazma',11:'Eşleştirme',15:'Hatayı düzeltme',16:'Diyalog sıralama',17:'Kelime avı',18:'Görsel saat okuma',19:'Alışveriş',20:'Yön bulma',22:'Eksik harf tamamlama',23:'Çengel bulmaca'}
+const topicNames={be:'To be · am / is / are',present:'Geniş zaman · do / does, fiiller',continuous:'Şimdiki zaman · -ing',pronoun:'Zamirler ve iyelik',article:'Artikeller · a / an / the',demonstrative:'İşaret sıfatları · this / that / these / those',have:'Sahiplik · have / has got',there:'Varlık · there is / are',prep:'Yer ve yön edatları',timeprep:'Zaman edatları · in / on / at',can:'Yetenek · can / can’t',question:'Soru kelimeleri ve soru kalıpları',plural:'Çoğul isimler',vocab:'Kelime bilgisi',clothes:'Kıyafetler ve aksesuarlar',adjective:'Sıfatlar, renkler ve zıt anlamlar',family:'Aile ve insanlar',intro:'Tanışma ve kendini tanıtma',routine:'Günlük yaşam ve alışkanlıklar',food:'Yiyecek ve içecekler',shop:'Alışveriş ve fiyatlar',clock:'Saatler ve sayılar',place:'Şehir, mekân ve ulaşım',reading:'Okuduğunu anlama',phrase:'Günlük konuşma ve kalıplar',school:'Okul ve sınıf',animal:'Hayvanlar',weather:'Hava durumu'}
+const printTags={
+ 0:['be','be','be intro','present question','present','present routine','there','there','article','pronoun','question','question phrase','prep place','timeprep clock','timeprep routine','clothes continuous','clothes vocab','clothes vocab','clothes vocab','clothes vocab','clothes vocab','clothes present','vocab','adjective vocab','adjective vocab','question present family','family vocab','can','food phrase','food routine present','can phrase','shop question','phrase prep','phrase prep','can phrase','phrase','phrase','phrase','vocab','clothes shop phrase','reading place','reading clock','reading place','reading routine','reading timeprep','question intro','question family','clock','clothes adjective','present'],
+ 1:[...Array(8).fill('be'),...Array(7).fill('pronoun'),'article','article','demonstrative','article','demonstrative','article','demonstrative','have','there','have','there','have','there','have',...Array(8).fill('present'),'timeprep','timeprep','timeprep','prep','timeprep','prep','continuous','can','continuous','can','continuous','can','continuous'],
+ 2:['reading clock','reading place','reading place','reading routine','plural','plural','timeprep','present','timeprep','reading routine','present','plural','present','be','adjective vocab'],
+ 3:['reading clock','reading place','timeprep','present','present','reading prep','plural','present','be','there'],
+ 4:['be intro','pronoun adjective','prep place','can','present routine food','continuous clothes','shop question clothes','phrase prep','phrase prep','can phrase','present clothes','present vocab','timeprep clock routine','timeprep routine','present','present routine','there prep','food phrase','be intro','be family'],
+ 5:['be intro','be intro clock','present place','present routine','present routine timeprep','be intro','be adjective','continuous clothes','present clothes','present vocab','question intro','clock question','continuous clothes','present','prep place','timeprep clock routine','timeprep routine','food phrase','can phrase','phrase prep'],
+ 6:['present timeprep intro routine','be intro','pronoun there article family','be clothes article','timeprep prep continuous routine'],
+ 7:['clothes','clothes','clothes','clothes','clothes','clothes','clothes','vocab','adjective','adjective','family','vocab','phrase','phrase','phrase','clothes shop phrase','can phrase','phrase','phrase'],
+ 8:['clothes','clothes','clothes','clothes','clothes','clothes','clothes vocab','adjective','adjective','phrase prep','phrase prep','can phrase','phrase','phrase','phrase','vocab','clothes shop phrase','family','be','present','timeprep','clock','article','prep'],
+ 9:['be intro','present question','present','present routine','there prep','timeprep clock routine','timeprep routine','continuous clothes','food phrase','present phrase','present place','intro question','continuous prep','continuous question','can','can question'],
+ 10:['intro be present routine','clothes adjective continuous','family have there pronoun prep','routine present can timeprep'],
+ 11:['clothes adjective vocab','phrase question','be present timeprep clock'],
+ 15:['present','be','article','can','timeprep','present','there','pronoun','timeprep','continuous','present','be','article','can','timeprep','present','there','pronoun','timeprep','continuous'],
+ 16:['food shop phrase','intro phrase','place question phrase','clothes shop phrase','question clock phrase','routine phrase','prep phrase','food phrase','place phrase','place prep phrase','food shop phrase','intro clock phrase','place clock question','clothes shop phrase','question phrase','routine phrase','prep phrase','place phrase','shop clock phrase','place prep phrase'],
+ 17:['clothes vocab','family vocab','plural','article','timeprep','food vocab','place vocab','pronoun','can vocab','adjective vocab','vocab','family vocab','plural','article','timeprep','food vocab','place vocab','pronoun','can','adjective vocab'],
+ 18:Array(20).fill('clock'),19:Array(20).fill('shop food clock'),20:Array(20).fill('place prep'),22:D[22].map(q=>q.tags),23:D[23].map(q=>q.tags)
+}
+// Add contextual cues where the original source admitted several plausible answers.
+D[0][8].text+=' (Belirsiz artikel: ilk kez bahsedilen bir elma.)'
+D[0][21].text+=' (Mavi bir tişört giyerim.)'
+D[0][22].text+=' (Okul çantamı taşırım.)'
+D[0][28].options.B='many';D[0][28].options.C='a few'
+D[0][28].exp='Çay burada sayılamayan bir isimdir. İkramda some tea kullanılır.'
+// Have / has and have got both express possession. The two negative constructions are also valid.
+D[1][22].answers[0].push('has')
+D[1][24].answers[0].push("don't have",'do not have')
+D[1][26].answers[0].push('have')
+D[1][28].answers[0].push("doesn't have",'does not have')
+alt[0].push("My name is Zeynep and I'm from Turkey")
+alt[2].push("The bank is between the cafe and the supermarket","The bank is between the coffee shop and the supermarket")
+alt[8].push('They get on well with their friends','They get along well with their friends')
+alt[12].push('I get up at seven in the morning')
+alt[13].push('We have an English class on Monday','We have English classes on Monday')
+alt[17].push('Would you like a little tea')
+const wordAlternatives={0:['a blouse'],1:['a coat','overcoat'],2:['a scarf'],3:['glove','a glove'],4:['a dress'],5:['jewelry'],6:['to wear','put on'],7:['to carry'],8:['little'],9:['inexpensive'],10:['an aunt'],13:['to spend time'],14:['tell jokes','joke'],15:['to try on'],17:['be interested in','to be interested in'],18:['get along with','get along well with','get on with']}
+const activityBank=activityTypes.flatMap(m=>D[m].map((q,i)=>({id:m+'-'+i,m,i,q,tags:[...new Set((printTags[m][i]||'vocab').split(' ').concat([7,8,17].includes(m)?['vocab']:[]))]})))
+const activityById=new Map(activityBank.map(q=>[q.id,q]))
+const printBank=activityBank.filter(e=>e.m!==5)
+const printById=new Map(printBank.map(q=>[q.id,q]))
+const gradedModes=new Set(activityTypes.filter(m=>![8,10,11].includes(m)))
+const gradedBank=activityBank.filter(e=>gradedModes.has(e.m))
+const reviewIds=new Set(activityBank.filter(e=>gradedModes.has(e.m)||e.m===8).map(e=>e.id))
+function cleanState(raw){
+ let obj=x=>x&&typeof x==='object'&&!Array.isArray(x),base=fresh()
+ if(!obj(raw))return base
+ let out={...base,...raw,a:{},i:{},star:{},draft:{}}
+ if(obj(raw.a))for(let [k,v] of Object.entries(raw.a))if(reviewIds.has(k)&&obj(v)&&typeof v.ok==='boolean'){
+   let mode=activityById.get(k).m,r={...v,tries:Number.isSafeInteger(v.tries)&&v.tries>0?v.tries:1,due:Number.isFinite(v.due)&&v.due>0?v.due:0,fix:Array.isArray(v.fix)?v.fix.filter(x=>typeof x==='string').slice(0,30):[]}
+   if([22,23].includes(mode)&&(!Number.isFinite(r.correct)||!Number.isFinite(r.total)||!Number.isFinite(r.filled)))r.hidden=true
+   if([1,3,4,5,6,7].includes(mode)&&!Array.isArray(r.v))r.v=[]
+   out.a[k]=r
+ }
+ if(obj(raw.star))for(let [k,v] of Object.entries(raw.star))if(reviewIds.has(k)&&v)out.star[k]=1
+ if(obj(raw.i))for(let [k,v] of Object.entries(raw.i)){let m=+k,n=m===14?D[0].length:Array.isArray(D[m])?D[m].length:1;if(Number.isInteger(m)&&m>=0&&m<names.length&&Number.isInteger(v)&&v>=0&&v<n)out.i[m]=v}
+ if(obj(raw.draft))for(let [k,v] of Object.entries(raw.draft)){
+   let e=activityById.get(k);if(!e)continue
+   if([1,3,4,5,6,7].includes(e.m)&&Array.isArray(v))out.draft[k]=v.map(x=>typeof x==='string'?x.slice(0,240):'')
+   if([9,16,17,20].includes(e.m)&&Array.isArray(v))out.draft[k]=validSelection(v,(e.q.words||e.q.x||e.q.p).length)
+   if([10,15,18,19].includes(e.m)&&typeof v==='string')out.draft[k]=v
+   if([22,23].includes(e.m)&&obj(v)){let expected=gameExpected(e.m,e.q);out.draft[k]=Object.fromEntries(Object.entries(v).filter(([key,ch])=>Object.hasOwn(expected,key)&&typeof ch==='string'&&/^[a-z]$/.test(ch)))}
+ }
+ let r=raw.round
+ if(!obj(r)||!Array.isArray(r.keys)||r.keys.length!==6||new Set(r.keys).size!==6||!r.keys.every(k=>reviewIds.has(k)&&[15,16,17,18,19,20,22,23].includes(activityById.get(k).m))||!Number.isInteger(r.at)||r.at<0||r.at>6||!Number.isInteger(r.first)||r.first<0||r.first>6)delete out.round
+ let e=raw.exam
+ if(obj(e)&&Number.isFinite(e.end)&&obj(e.v)){
+   out.exam={end:e.end,done:!!e.done||e.end<=Date.now(),v:Object.fromEntries(Object.entries(e.v).filter(([k,v])=>/^\d+$/.test(k)&&D[0][+k]&&Object.hasOwn(D[0][+k].options,v)))}
+ }else delete out.exam
+ if(!['.65','.85','1'].includes(String(out.rate)))out.rate=base.rate
+ return out
+}
+s=cleanState(s)
+// A valid English word from the learning material must not be treated as a typo for another word.
+for(const e of activityBank){
+ let {m,q}=e,ws=[]
+ if(m===0)ws=Object.values(q.options)
+ if(m===1)ws=q.answers.flat()
+ if(m===3)ws=q.answer
+ if(m===4||m===7)ws=[q.en,...(m===4?alt[e.i]:[])]
+ if(m===5)ws=[q]
+ if(m===6)ws=Array.from(q.text.matchAll(/\{\{(.*?)\}\}/g),v=>v[1])
+ if(m===8)ws=[q.front]
+ if(m===9)ws=q.words
+ if(m===15)ws=[q.ans,q.word]
+ if(m===16||m===17)ws=q.x
+ if(m===20)ws=q.p
+ if(m===22)ws=[q.word]
+ if(m===23)ws=q.entries.map(x=>x.word)
+ ws.flatMap(x=>norm(x).split(' ')).filter(Boolean).forEach(w=>protectedWords.add(w))
+}
+
+const blankLine=(n=1)=>'<div class="p-lines">'+Array.from({length:n},()=>'<div></div>').join('')+'</div>'
+const blankText=t=>esc(t).replace(/\{\{.*?\}\}/g,'________________')
+const pText=t=>'<div>'+esc(t)+'</div>'
+const pDigits='ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+function printOrder(q,arr){
+ // Aynı soru her ekranda aynı sırada görünür, çalışma ilerlemesi değişmez.
+ let a=arr.map((v,j)=>({v,j})),seed=(q.m+19)*99991+(q.i+71)*913
+ for(let j=a.length-1;j>0;j--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let k=seed%(j+1);[a[j],a[k]]=[a[k],a[j]]}
+ if(a.length>1&&a.every((v,j)=>v.j===j))a.push(a.shift())
+ return a
+}
+function printItem(e,preview=false,compact=false){
+ let {m,i,q}=e,html='',answer='',prompt='',extraAnswer=''
+ if(m===0){
+   prompt=q.text;html=(i>=40&&i<45?'<div class="p-passage">'+esc(D[13])+'</div>':'')+pText(compact?q.text.replace(/^Choose the correct answer:\s*/i,"").replace(/^Choose the correct verb:\s*/i,""):q.text)+'<div class="p-options">'+Object.entries(q.options).map(([l,v])=>'<span><b>'+l+')</b> '+esc(v)+'</span>').join('')+'</div>';answer=q.correct+') '+q.options[q.correct];extraAnswer=q.exp
+ }else if(m===1){
+   prompt=q.template.replace(/\{\{.*?\}\}/g,'___');html='<div>'+blankText(q.template)+'</div>';answer=q.answers.map(x=>x.join(' / ')).join(' · ');extraAnswer=q.exp
+ }else if(m===2){
+   prompt=q.statement;html=([0,1,2,3,9].includes(i)?'<div class="p-passage">'+esc(D[14])+'</div>':'')+pText(q.statement)+'<div class="p-options"><span>□ Doğru</span><span>□ Yanlış</span></div>';answer=q.answer?'Doğru':'Yanlış';extraAnswer=q.explanation
+ }else if(m===3){
+   prompt=q.sentence;html=([0,1,5].includes(i)?'<div class="p-passage">'+esc(D[14])+'</div>':'')+pText(q.sentence.replace('___','________________'));answer=q.answer.join(' / ');extraAnswer=q.explanation
+ }else if(m===4||m===7){
+   prompt=q.tr;html=pText(q.tr)+blankLine(m===4?(compact&&q.en.length<=55?1:2):1);answer=q.en;if(m===4)extraAnswer='Alternatif: '+alt[i].join(' / ')
+ }else if(m===6){
+   prompt=q.title+': '+q.text.replace(/\{\{.*?\}\}/g,'___');html='<div>'+esc(q.text).replace(/\{\{(.*?)\}\}/g,(_,w)=>'________________'+(q.hints[w]?' <small>('+esc(q.hints[w])+')</small>':''))+'</div>';answer=Array.from(q.text.matchAll(/\{\{(.*?)\}\}/g),v=>v[1]).join(' · ')
+ }else if(m===8){
+   prompt=q.front;html=(compact?'':pText('Anlamını veya kuralını Türkçe yaz.'))+pText(q.front)+blankLine(1);answer=q.tr;extraAnswer=q.example||''
+ }else if(m===9){
+   prompt=q.tr;let a=printOrder(e,q.words);html=pText(q.tr)+'<div class="p-words">'+a.map(x=>'<span>'+esc(x.v)+'</span>').join('')+'</div>'+blankLine(compact&&q.words.join(' ').length<=55?1:2);answer=q.words.join(' ');extraAnswer=q.note
+ }else if(m===10){
+   prompt=q.desc;html=pText(q.desc)+pText('Kullanabileceğin kelimeler: '+q.targets.join(', '))+blankLine(6);answer=q.sample;extraAnswer='Örnek metin. Farklı, doğru metinler de kabul edilebilir.'
+ }else if(m===11){
+   prompt=q.name;let right=printOrder(e,q.pairs.map(v=>v.r));html=pText(q.name)+'<div class="p-pair">'+q.pairs.map((v,k)=>'<div>'+ (k+1)+'. '+esc(v.l)+' &nbsp; ___</div><div>'+pDigits[k]+') '+esc(right[k].v)+'</div>').join('')+'</div>';answer=q.pairs.map((v,k)=>(k+1)+'-'+pDigits[right.findIndex(x=>x.j===k)]).join(' · ')
+ }else if(m===15){
+   prompt=q.text;html=pText(q.text)+blankLine(compact?1:2);answer=q.ans;extraAnswer=q.exp
+ }else if(m===16){
+   prompt=q.text;let a=printOrder(e,q.x);html=pText(q.text)+'<div class="p-stack">'+a.map((v,j)=>'<div>'+pDigits[j]+') '+esc(v.v)+'</div>').join('')+'</div>'+pText('Doğru sıra: ____  ____  ____  ____');answer=q.x.map((_,j)=>pDigits[a.findIndex(x=>x.j===j)]).join(' → ');extraAnswer=q.ans
+ }else if(m===17){
+   prompt=q.text;let a=printOrder(e,q.x);html=pText(q.text)+'<div class="p-options">'+a.map(x=>'<span>□ '+esc(x.v)+'</span>').join('')+'</div>';answer=q.ans;extraAnswer=q.exp
+ }else if(m===18){
+   prompt='What time is it? · Saat görseli '+(i+1);html=pText(q.text)+'<div class="p-clock">'+face(clocks[i])+'</div>'+blankLine(1);answer=q.ans;extraAnswer=q.exp
+ }else if(m===19){
+   prompt=q.text;html='<div class="p-prices">'+products.map(([w,p])=>'<span>'+esc(w)+' · £'+p+'</span>').join('')+'</div>'+pText(q.text)+blankLine(1);answer=q.ans;extraAnswer=q.exp
+ }else if(m===20){
+   prompt=q.text;html=routeMap(q,true)+pText(q.text)+blankLine(1);answer=q.ans;extraAnswer=q.exp
+ }else if(m===22){
+   prompt=q.clue+' · '+[...q.word].map((c,j)=>q.holes.includes(j)?'□':c.toUpperCase()).join(' ');html=pText(q.clue+' ('+q.word.length+' harf)')+missingMarkup(q,true);answer=q.word
+ }else if(m===23){
+   prompt='Çengel bulmaca · '+q.title+' · 6 kelime';html='<div class="wp-puzzle-title">'+esc(q.title)+'</div><div class="wp-instructions">Numaralı Türkçe ipucunun İngilizce karşılığını, aynı numaralı okun gösterdiği yönde boş kutulara yaz. Her kutuya bir harf.</div>'+crosswordMarkup(q,true);answer=q.entries.map(e=>e.word).join(' · ');extraAnswer=q.entries.map(e=>e.clue).join(' · ')
+ }
+ return {html,answer:String(answer),extraAnswer:extraAnswer||'',prompt}
+}
+const paperInstructions={0:'Doğru seçeneği işaretle.',1:'Boşluğu veya boşlukları doldur.',2:'Doğru ya da yanlış olarak işaretle.',3:'Eksik kelimeyi yaz.',4:'İngilizceye çevir.',6:'Metindeki boşlukları doldur.',7:'İngilizce karşılığını yaz.',8:'Karttaki kelimeyi veya kuralı açıkla.',9:'Kelimeleri kullanarak cümleyi yaz.',10:'İngilizce bir metin yaz.',11:'Soldaki ifadeleri sağdaki seçeneklerle eşleştir.',15:'Yanlış kelimeyi düzelt.',16:'Replikleri doğru sıraya koy.',17:'Gruba uyan üç kelimeyi işaretle.',18:'Saati İngilizce yaz.',19:'Siparişi oku ve ücreti hesapla.',20:'Tarifi izle, ulaştığın yeri yaz.',22:'Eksik İngilizce harfleri yaz.',23:'İpuçlarına göre bulmacayı doldur.'}
+for(let e of printBank){let p=printItem(e);e.prompt=p.prompt;e.search=(p.prompt+' '+p.answer+' '+p.extraAnswer+' '+e.tags.map(t=>topicNames[t]).join(' ')).toLocaleLowerCase('tr');}
+let printOpen=false,replaceId=null,printPage=0,printFilter={type:[],topic:[],term:''}
+let paper={ids:[],title:'İngilizce A1 • Çalışma kâğıdı',lines:true,layout:'compact'}
+try{let saved=JSON.parse(localStorage.getItem('a1print1'));if(saved&&Array.isArray(saved.ids)){paper={...paper,title:typeof saved.title==='string'?saved.title.slice(0,120):paper.title,lines:saved.lines!==false,layout:saved.layout==='single'?'single':'compact',ids:[...new Set(saved.ids)].filter(id=>printById.has(id))}}}catch{}
+function savePaper(){try{localStorage.setItem('a1print1',JSON.stringify(paper))}catch{}}
+function openPrint(){
+  printOpen=true;replaceId=null;printPage=0;$('#paperPreview').hidden=true;document.body.classList.add('print-open');$('#printStudio').hidden=false;paintPrint(true);window.scrollTo(0,0)
+}
+function closePrint(){printOpen=false;replaceId=null;document.body.classList.remove('print-open');$('#printStudio').hidden=true;$('#paperPreview').hidden=true;window.scrollTo(0,0)}
+function searchPrintPool(){
+ const words=printFilter.term.trim().toLocaleLowerCase('tr').split(/\s+/).filter(Boolean)
+ return printBank.filter(e=>words.every(w=>e.search.includes(w)))
+}
+function filteredPrint(){
+ return searchPrintPool().filter(e=>(!printFilter.type.length||printFilter.type.includes(String(e.m)))&&(!printFilter.topic.length||printFilter.topic.some(t=>e.tags.includes(t))))
+}
+function printAvailable(){return filteredPrint().filter(e=>!paper.ids.includes(e.id))}
+function printChoices(k){return k==='type'?printTypes.map(m=>[String(m),labels[m]]):Object.entries(topicNames)}
+// Seçenek sayıları kendi grubunu serbest bırakır; diğer grup, arama ve havuzda kalan sorular uygulanır.
+function printFacetCounts(){
+ const counts={type:Object.fromEntries(printChoices('type').map(([v])=>[v,0])),topic:Object.fromEntries(printChoices('topic').map(([v])=>[v,0]))}
+ const excluded=new Set(paper.ids)
+ for(const e of searchPrintPool()){
+  if(excluded.has(e.id))continue
+  if(!printFilter.topic.length||printFilter.topic.some(t=>e.tags.includes(t)))counts.type[String(e.m)]++
+  if(!printFilter.type.length||printFilter.type.includes(String(e.m)))for(const t of e.tags){if(Object.hasOwn(counts.topic,t))counts.topic[t]++}
+ }
+ return counts
+}
+function printFilterLabel(k){return printFilter[k].length===0||printFilter[k].length===printChoices(k).length?'Tümü':printFilter[k].length+' seçili'}
+function checkboxFilter(k,title){
+ let list=printChoices(k),counts=printFacetCounts()[k]
+ return `<details class="ps-filterbox"><summary><span>${title}</span><b id="filter-${k}-count">${printFilterLabel(k)}</b></summary><div class="ps-filtertools"><button id="filter-${k}-all" type="button" onclick="selectPrintGroup('${k}',true)">Uygunların tümünü seç</button><button id="filter-${k}-clear" type="button" onclick="selectPrintGroup('${k}',false)">Seçimi temizle</button></div><div class="ps-filterlist">${list.map(([value,label])=>{let n=counts[value]||0,checked=printFilter[k].includes(value),disabled=!n&&!checked;return `<label id="filter-row-${k}-${value}" class="ps-filterchoice${!n?' ps-unavailable':''}${!n&&checked?' ps-checked-empty':''}"><input type="checkbox" id="filter-${k}-${value}" value="${value}" ${checked?'checked':''} ${disabled?'disabled':''} onchange="togglePrintFilter('${k}',this.value,this.checked)"><span class="ps-choice-label">${esc(label)}</span><span class="ps-facet-count" id="filter-amount-${k}-${value}" aria-label="${n} eklenebilir soru">${n}</span></label>`}).join('')}</div></details>`
+}
+function syncPrintFilters(){
+ const counts=printFacetCounts()
+ for(const k of ['type','topic']){
+  $('#filter-'+k+'-count').textContent=printFilterLabel(k)
+  $('#filter-'+k+'-all').disabled=!Object.values(counts[k]).some(n=>n>0)
+  $('#filter-'+k+'-clear').disabled=!printFilter[k].length
+  for(const [value] of printChoices(k)){
+   let input=$('#filter-'+k+'-'+value),row=$('#filter-row-'+k+'-'+value),amount=$('#filter-amount-'+k+'-'+value),n=counts[k][value]||0,checked=printFilter[k].includes(value)
+   if(input){input.checked=checked;input.disabled=!n&&!checked}
+   if(row){row.className='ps-filterchoice'+(!n?' ps-unavailable':'')+(!n&&checked?' ps-checked-empty':'');row.title=n?n+' eklenebilir soru':checked?'Uygun soru yok. İstersen bu seçimi kaldırabilirsin.':'Diğer filtrelere uyan eklenebilir soru yok.'}
+   if(amount){amount.textContent=n;amount.setAttribute?.('aria-label',n+' eklenebilir soru')}
+  }
+ }
+}
+function togglePrintFilter(k,v,checked){
+ if(!['type','topic'].includes(k)||!printChoices(k).some(([key])=>key===v))return
+ if(checked&&!printFilter[k].includes(v)&&!printFacetCounts()[k][v]){syncPrintFilters();return}
+ printFilter[k]=checked?[...new Set([...printFilter[k],v])]:printFilter[k].filter(x=>x!==v)
+ printPage=0;paintPrint(false)
+}
+function selectPrintGroup(k,all){
+ if(!['type','topic'].includes(k))return
+ if(all){let counts=printFacetCounts()[k],compatible=printChoices(k).map(([v])=>v).filter(v=>counts[v]>0);if(!compatible.length){syncPrintFilters();return}printFilter[k]=compatible}
+ else printFilter[k]=[]
+ printPage=0;paintPrint(false)
+}
+function setPrintFilter(k,v){if(k==='term')printFilter.term=v;else if(['type','topic'].includes(k))printFilter[k]=Array.isArray(v)?v:v==='all'?[]:[v];printPage=0;paintPrint(false)}
+function clearPrintFilter(){printFilter={type:[],topic:[],term:''};printPage=0;paintPrint(true)}
+function addPrintBatch(){
+ let a=printAvailable(),num=Math.trunc(Number($('#printCount').value))
+ if(!Number.isFinite(num)||num<1||num>a.length){notify('Mevcut aralıktan bir soru adedi seç.');return}
+ paper.ids.push(...shuffle(a).slice(0,num).map(e=>e.id));savePaper();paintPrint(false);notify(num+' soru eklendi.')
+}
+function addPrintOne(id){
+ if(!printById.has(id)||paper.ids.includes(id))return
+ if(replaceId){
+  let at=paper.ids.indexOf(replaceId);if(at<0){replaceId=null;paintPrint(false);return}
+  paper.ids[at]=id;replaceId=null;savePaper();paintPrint(false);notify('Soru değiştirildi.');return
+ }
+ paper.ids.push(id);savePaper();paintPrint(false)
+}
+function removePrint(id){paper.ids=paper.ids.filter(v=>v!==id);if(replaceId===id)replaceId=null;savePaper();paintPrint(false)}
+function replacePrint(id){
+ let e=printById.get(id);if(!e||!paper.ids.includes(id))return
+ replaceId=id;printFilter={type:[String(e.m)],topic:[],term:''};printPage=0;paintPrint(true);$('#printLibrary').scrollIntoView({block:'start',behavior:'smooth'})
+}
+function movePrint(id,delta){let i=paper.ids.indexOf(id),j=i+delta;if(i<0||j<0||j>=paper.ids.length)return;[paper.ids[i],paper.ids[j]]=[paper.ids[j],paper.ids[i]];savePaper();paintPrint(false)}
+function resetPaper(){if(!paper.ids.length)return;if(confirm('Seçili soruların tamamı listeden çıkarılsın mı?')){paper.ids=[];replaceId=null;savePaper();paintPrint(false)}}
+function paintPrint(structure){
+ let el=$('#printStudio')
+ if(structure)el.innerHTML=`<div class="ps-top"><button class="back" onclick="closePrint()">← Çalışmaya dön</button><span class="tag">İNGİLİZCE A1</span></div>
+ <div class="ps-title"><div><h1>Çalışma kâğıdı hazırla</h1><p class="minor">İstediğin tür ve konuda soru seç. Listeyi düzenle, ardından yazdır. Dinleme soruları yalnızca dijital çalışmada bulunur.</p></div><button class="primary" id="pMainPrint" onclick="showPaper()">Önizle ve yazdır</button></div>
+ <div class="ps-layout"><section class="card ps-bank" id="printLibrary"><div class="between"><h3>1. Soru havuzu</h3><button class="back" onclick="clearPrintFilter()">Filtreleri temizle</button></div>
+ <div id="pReplace"></div><div class="ps-filters">${checkboxFilter('type','Soru türü')}${checkboxFilter('topic','Konu / kavram')}</div><p class="ps-filter-note">Filtreler birbirine bağlıdır. Uygun soru kalmayan kutular gri ve pasif olur. Seçili kutuları her zaman kaldırabilirsin. Sayılar eklenebilir soruları gösterir. Seçim yoksa tümü gösterilir.</p>
+ <label class="ps-label">Kelime veya kavram ara<input type="search" id="pSearch" value="${esc(printFilter.term)}" placeholder="Örn. am, is, edatlar, coat…" oninput="setPrintFilter('term',this.value)"></label>
+ <div id="pBatch"></div><div id="pResults"></div></section>
+ <section class="card ps-selection"><div class="between"><h3>2. Yazdırılacak sorular <span id="pTotal" class="ps-count"></span></h3><button class="back" onclick="resetPaper()">Listeyi temizle</button></div>
+ <div id="pSelected"></div><div class="ps-settings"><h3>3. Yazdırma ayarları</h3><label class="ps-label">Çalışma kâğıdının başlığı<input id="pTitle" maxlength="100" value="${esc(paper.title)}" oninput="paper.title=this.value;savePaper()"></label>
+ <label class="ps-label ps-layout-setting">Sayfa düzeni<select onchange="paper.layout=this.value;savePaper()"><option value="compact" ${paper.layout==='single'?'':'selected'}>Kompakt · iki sütun (A4)</option><option value="single" ${paper.layout==='single'?'selected':''}>Tek sütun (A4)</option></select></label>
+ <label class="ps-check"><input type="checkbox" ${paper.lines?'checked':''} onchange="paper.lines=this.checked;savePaper()"> Ad, soyad ve tarih alanı ekle</label>
+ <button id="pEndPrint" class="primary next" onclick="showPaper()">Önizle ve yazdır</button><p class="minor">Tarayıcıdan yazıcıyı veya PDF olarak kaydetmeyi seçebilirsin.</p></div></section></div>`
+ syncPrintFilters()
+ let available=printAvailable(),pages=Math.max(1,Math.ceil(available.length/8));printPage=Math.min(printPage,pages-1)
+ $('#pReplace').innerHTML=replaceId?'<div class="ps-replace"><b>Değiştirilecek soru</b><p>'+esc(printById.get(replaceId).prompt)+'</p><p class="minor">Yeni soruyu seç. Dilersen filtreyi değiştir.</p><button onclick="replaceId=null;paintPrint(false)">Vazgeç</button></div>':''
+ let count=available.length,old=Math.trunc(Number($('#printCount')?.value)||1),val=Math.min(old,count)
+ $('#pBatch').innerHTML=replaceId?'':`<div class="ps-batch"><label>Adet <input type="number" id="printCount" min="1" max="${count}" value="${val}" ${count?'':'disabled'}></label><button class="soft" onclick="$('#printCount').value=${count}" ${count?'':'disabled'}>Tümünü seç</button><button class="primary" ${count?'':'disabled'} onclick="addPrintBatch()">Rastgele ekle</button></div><p class="minor">${count} uygun, eklenmemiş soru. İşaretlediğin tür ve konulardan karışık soru ekleyebilir veya soruları tek tek seçebilirsin.</p>`
+ $('#pResults').innerHTML=`<div class="between"><b>${replaceId?'Yerine eklenecek soruyu seç':'Tek tek soru ekle'}</b><small>${count} soru</small></div>`+(count?available.slice(printPage*8,printPage*8+8).map(e=>`<article class="ps-question"><div class="between"><span class="ps-tag">${labels[e.m]} · ${e.i+1}</span><button class="soft" onclick="addPrintOne('${e.id}')">${replaceId?'Bununla değiştir':'+ Ekle'}</button></div><p>${esc(e.prompt)}</p><details><summary>Sorunun tamamını gör</summary><div class="ps-mini">${printItem(e,true).html}</div></details></article>`).join('')+`<div class="between actions"><button ${printPage?'':'disabled'} onclick="printPage--;paintPrint(false)">← Önceki</button><small>${printPage+1} / ${pages}</small><button ${printPage+1<pages?'':'disabled'} onclick="printPage++;paintPrint(false)">Sonraki →</button></div>`:'<div class="ps-empty">Bu filtrede eklenecek soru kalmadı. Başka tür veya konu seçebilirsin.</div>')
+ $('#pTotal').textContent=paper.ids.length
+ $('#pSelected').innerHTML=paper.ids.length?'<div class="ps-summary">'+printTypes.map(m=>{let n=paper.ids.filter(k=>k.startsWith(m+'-')).length;return n?'<span>'+labels[m]+' <b>'+n+'</b></span>':''}).join('')+'</div><div class="ps-selected-list">'+paper.ids.map((id,i)=>{let e=printById.get(id);return `<article class="ps-picked ${replaceId===id?'ps-active':''}"><div class="between"><span class="ps-tag">${i+1}. ${labels[e.m]}</span><div class="row"><button class="ps-arrow" ${i?'':'disabled'} aria-label="Soruyu yukarı taşı" onclick="movePrint('${id}',-1)">↑</button><button class="ps-arrow" ${i<paper.ids.length-1?'':'disabled'} aria-label="Soruyu aşağı taşı" onclick="movePrint('${id}',1)">↓</button></div></div><p>${esc(e.prompt)}</p><details><summary>Sorunun tamamı</summary><div class="ps-mini">${printItem(e,true).html}</div></details><div class="row actions"><button onclick="replacePrint('${id}')">Değiştir</button><button class="ps-remove" onclick="removePrint('${id}')">Çıkar</button></div></article>`}).join('')+'</div>':'<div class="ps-empty"><b>Henüz soru seçilmedi.</b><p>Soru havuzundan sayı belirleyip ekle veya istediğin soruları tek tek seç.</p></div>'
+
+ $('#pMainPrint').disabled=$('#pEndPrint').disabled=!paper.ids.length
+}
+function paperMarkup(){
+ let ids=paper.ids.filter(k=>printById.has(k)),entries=ids.map(k=>printById.get(k))
+ // Readings are shared, but every reading-dependent question is still labelled.
+ const readingId=e=>e.m===0&&e.i>=40&&e.i<45?'emma':(e.m===2&&[0,1,2,3,9].includes(e.i)||e.m===3&&[0,1,5].includes(e.i))?'clara':null
+ let readingCounts={emma:0,clara:0}
+ for(let e of entries){let rid=readingId(e);if(rid)readingCounts[rid]++}
+ let shared=['emma','clara'].filter(r=>readingCounts[r]>1)
+ const instructions={4:'İngilizceye çevir.',6:'Boşlukları doldur.',7:'İngilizcesini yaz.',8:'Anlamını veya kuralını yaz.',9:'Kelimelerle cümle kur.',10:'İngilizce bir metin yaz.',11:'Eşleştir.',15:'Yanlış kelimeyi düzelt.',16:'Konuşma sırasını yaz.',17:'Üç kelime seç.',18:'Saati İngilizce yaz.',19:'Siparişi hesapla.',20:'Okun gösterdiği yöne bakarak başla. Dönüşte aynı karede kal. Ulaştığın yeri yaz.',22:'Eksik harfleri tamamla.',23:'Çengel bulmaca'}
+ let blocks=[],regular=[]
+ function flush(){if(regular.length){blocks.push('<div class="p-columns">'+regular.join('')+'</div>');regular=[]}}
+ entries.forEach((e,i)=>{
+   let rid=readingId(e),sharedReading=shared.includes(rid),content=printItem(e,false,true).html
+   let label=e.m===19&&e.i>=10?'£20 ile öde. Para üstünü hesapla.':e.m===20?'Tarifi izle. Dönüşte yer değiştirme; düz git komutunda belirtilen kare kadar ilerle. Ulaştığın yeri yaz.':instructions[e.m]||''
+   if(sharedReading){content=content.replace(/<div class="p-passage">[\s\S]*?<\/div>/,'');label=(rid==='emma'?'Emma':'Clara')+' metni'+(label?' · '+label:'')}
+   let markup='<article class="p-question'+(e.m===23?' p-crossword-question':'')+'"><b class="p-number">'+(i+1)+'.</b>'+(label?'<div class="p-qhead">'+esc(label)+'</div>':'')+content+'</article>'
+   if(e.m===23){flush();blocks.push(markup)}else regular.push(markup)
+ })
+ flush()
+ return `<div class="p-document${paper.layout==='single'?' single-column':''}"><h1>${esc(paper.title.trim()||'İngilizce A1 • Çalışma kâğıdı')}</h1><div class="p-meta">A1 seviyesi · ${ids.length} soru</div>${paper.lines?'<div class="p-name">Ad Soyad: __________________________ &nbsp; Tarih: ______________</div>':''}
+ ${shared.map(r=>'<div class="p-reading"><b>Okuma metni · '+(r==='emma'?'Emma':'Clara')+'</b>'+esc(D[r==='emma'?13:14])+'</div>').join('')}
+ ${blocks.join('')}</div>`
+}
+function showPaper(){
+ paper.ids=paper.ids.filter(k=>printById.has(k));savePaper();
+ if(!paper.ids.length)return notify('Önce en az bir soru ekle.')
+ replaceId=null
+ $('#paperPreview').innerHTML='<div class="paper-tools"><button onclick="hidePaper()">← Listeye dön</button><button class="primary" onclick="printPaper()">Yazdır / PDF kaydet</button></div>'+paperMarkup()
+ $('#paperPreview').hidden=false;$('#printStudio').hidden=true;window.scrollTo(0,0)
+}
+function hidePaper(){$('#paperPreview').hidden=true;$('#printStudio').hidden=false;paintPrint(false);window.scrollTo(0,0)}
+function printPaper(){paper.ids=paper.ids.filter(k=>printById.has(k));savePaper();if(!paper.ids.length)return;$('#printSheet').innerHTML=paperMarkup();document.body.classList.add('printing-paper');try{window.print()}finally{document.body.classList.remove('printing-paper')}}
+
+window.addEventListener?.('beforeprint',()=>{if(printOpen)$('#printSheet').innerHTML=paper.ids.some(k=>printById.has(k))?paperMarkup():''})
+
+s.m=21;theme();save();render()
 </script></html>
